@@ -5,7 +5,7 @@ Find every comment and suppression in the scope, skipping generated and vendored
 ## Keeps
 
 1. A license or legal header.
-2. A doc comment on an exported API that states its contract beyond the signature: what callers may pass, or what it returns or fails with.
+2. A doc comment on an exported API that states its contract beyond the signature: what callers may pass, or what it returns or fails with. An exported API is what a package's entry point exports, or what another package imports. Test helpers are not one.
 3. Behavior forced by a dependency, platform, vendor or protocol we can't change. Check the claim against what the repo runs: the dependency's source or docs at its locked version, the platform's docs or the protocol's spec, or a run.
 4. A link to an open issue or RFC that explains a constraint the code can't express.
 5. A formatter ignore, or a suppression of a style-only or pedantic rule.
@@ -16,11 +16,11 @@ No proof, no keep.
 
 When the repository has a lint config, it decides which lint rules run. A reason for a rule the config turns off is a decision, even when the rule misfires.
 
-An inline suppression keeps under keep 3 or keep 5 with its reason on the same line, after `--`. For keep 3, the reason names the dependency and the pattern the rule misfires on, and the proof is a lint run on a scratch copy of the file without the suppression that shows the rule fire on that pattern. When the reason is our own design instead, keep 3 fails and the suppression is MUST KILL. Report a suppression that passes a keep but has no reason as **reason missing**, and leave it in place.
+An inline suppression keeps under keep 3 or keep 5 with its reason on the same line, after `--`. For keep 3, the reason names the dependency and the pattern the rule misfires on, and the proof is a lint run on a scratch copy of the file without the suppression that shows the rule fire on that pattern. When the reason is our own design instead, keep 3 fails and the suppression is MUST KILL. Report a suppression that passes a keep but has no reason as **reason missing**, and leave it in place. A rule that only prefers a library's API over a built-in that behaves the same, such as a rule from the `@effect/tsgo` effect-native preset, is pedantic.
 
 ## Kinds
 
-Give every deletion one kind:
+Every comment that is not a keep is deleted, whatever its kind. Give every deletion one kind:
 
 - **noise**: narration, banners, commented-out code.
 - **stale**: false today. Say what is true.
