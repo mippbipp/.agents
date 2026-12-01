@@ -1,6 +1,6 @@
 ---
 name: mipp-mode
-description: "Work in mipp mode: load the right mippmap skill for each situation as it comes up, and propose the next phase of the flow. Use for /mipp-mode, or to ask which skill fits."
+description: "Load the right mippmap skill for each situation for the rest of the session, and propose the next phase of the flow."
 disable-model-invocation: true
 ---
 
@@ -21,23 +21,23 @@ When several triggers match, load each skill. Say which skills you loaded and th
 
 **Building**
 
-- A ticket, bug, goal or slowness to fix → `build`, with a done check. A whole spec → `implement-spec`.
+- A ticket, bug, goal or slowness to fix → `build`, with a done check. A whole spec → `implement-spec`. A list of tickets that each ship as their own PR → `implement-spec`'s queue.
 - Code that crosses a function boundary, or a design question → `architect`. Several candidates of any artifact → `arena`.
 - A codebase health pass → `improve-codebase-architecture`.
 - A subsystem you don't already know → `how`, and `why` for its history.
 - Writing or changing code → `code-best-practices`, then each `<stack>-best-practices` skill whose language the code uses, from mippmap or the repository.
 - Debugging → `principle-fix-root-causes`. Before calling work done → `principle-prove-it-works`.
 - A number you measured → `benchmark-checklist`.
-- The user says to keep going while they're away → `build`'s keep-going mode, which keeps a `show-me-your-work` log.
+- The user says to keep going while they're away → `build`'s keep-going mode, which keeps a `show-me-your-work` log and ends with build's review round.
 - Proof a user can see → the repository's `verify-*` skill. No such skill → offer `create-verification-skill`. A feature map that no longer matches the app → `maintain-verification-skill`.
 
 **Checking and shipping**
 
-- Comments in a diff or files → `no-comments`.
+- Comments to clean up in a diff or files → `no-comments`.
 - Reviewing a branch or PR → `code-review` against its base. Rust files outside a branch review → `rust-review`.
 - A change that is hard to reverse: a destructive migration, a published API, deleted data, or shared code many callers use → `blast-radius`.
-- Shipping → `open-pr`.
-- A session that went sideways → `retro`. A mistake that repeats becomes a check before it becomes another instruction.
+- Shipping → `open-pr`. Checks or review comments on an open PR → `open-pr` from step 7.
+- A session that went wrong → `retro`. When a mistake repeats, add a check, such as a test, a lint rule or a hook, before you add another instruction.
 
 **Writing**
 
@@ -62,16 +62,8 @@ When several triggers match, load each skill. Say which skills you loaded and th
 
 ## The flow
 
-The main flow runs idea to shipped proof: shape the idea, prototype what talk can't settle, turn it into specs and tickets, build, review, ship, and learn from the run. Each phase ends on the done condition of its skill. When one ends, name the next phase and its skill, and ask before starting it.
+The main flow runs from an idea to a shipped change with its proof: shape the idea, prototype what talk can't settle, turn it into specs and tickets, build, review, ship, and learn from the run. Each phase ends on the done condition of its skill. When one ends, name the next phase and its skill, and ask before starting it. A skill that runs the next phase as one of its own steps, such as `implement-spec`'s queue or `build`'s keep-going review, runs it without asking.
 
 ## Phase boundaries
 
-At the end of a phase, choose in this order:
-
-1. Continue when the next phase needs the current reasoning.
-2. `/new` when the current context is irrelevant.
-3. `handoff` when work moves to another harness, directory, person or side task.
-4. A subagent when the task is independent and can run without steering.
-5. `/compact` when the context still matters but needs room.
-
-Read `PHASE-BOUNDARIES.md` for the reasoning behind each choice.
+At the end of a phase, read `PHASE-BOUNDARIES.md` and recommend the first option its tree reaches. The user runs `/new` and `/compact`.

@@ -8,18 +8,20 @@ disable-model-invocation: true
 
 A reviewer applies [`rule.md`](rule.md) and reports. This session acts on the report.
 
-The scope is the caller's files or diff, otherwise the diff against `main` including the working tree.
+The scope is the caller's files or diff, otherwise the diff against the default branch, including the working tree.
 
 1. Spawn the reviewer with the `subagent` tool, agent `general`, and the `judgment and prose` model from `~/.agents/mippmap/models.md`. Its prompt is the scope, the repository path, and "Apply `<path>/rule.md` to the scope.", with `<path>` the absolute path of this skill's folder. Nothing else. A gap in its work is a gap in `rule.md`.
-2. Audit the report against the diff, then check the scope for comments the report missed. Restore a deletion only for a keep whose proof you checked. Delete a keep whose proof fails or that you can't check. Revert any other edit. If the report fails, fix `rule.md`, revert, and rerun once. A second failure fails the run.
-3. Act on each deletion by kind:
+2. Audit the report against the diff, then check the scope for comments the report missed. Restore a deletion only for a keep whose proof you checked. Delete a keep whose proof fails or that you can't check. Revert any edit the reviewer made besides deleting comments. The report fails when it misses a comment in the scope, keeps one without proof, or edits anything besides comments. When it fails, fix `rule.md`, revert the reviewer's edits, and rerun once. A second failure fails the run.
+3. Act on each report row by kind:
    - **stale**: report the claim.
    - **dead config**: delete the override.
-   - **MUST KILL**: fix it at the root cause, per **principle-fix-root-causes**, and remove every workaround the comments excused. When a fix needs a new shape, run **architect** once for all of them, then implement it. Stay in scope and report the rest.
+   - **MUST KILL**: fix it at the root cause, per **principle-fix-root-causes**, and remove every workaround the comment excused. When a fix needs a new shape, run **architect** once for all of them, then implement it. Stay in scope and report the rest. A fix adds no cast or suppression. When a fix can't do without one, report the item open.
    - **decision**: apply the ADR test in **domain-modeling**. Write an ADR in its format when the decision passes, otherwise put the reason in the commit message.
-   - **constraint**: name the check that enforces it, or offer one and wait for approval. An unattended run encodes only with the caller's prior approval. Without approval, delete the comment and report the constraint open.
+   - **constraint**: name the check that already enforces it. Otherwise propose the cheapest check that would, and add it only with the caller's approval, which an unattended run needs in advance. Without approval, delete the comment and report the constraint open.
    - **tool-read**: run the tool's fixer and prove the rewrite changes no behavior.
    - **test intent**: move it into the test name or assertion message.
+   - **reason missing**: write the reason after `--` on the suppression.
+   - **noise** and keeps: nothing more.
 4. Run the repository's fixers, type checker and tests.
-5. Commit deletions and fixes separately.
-6. Report the deletions by kind, keeps with proof, restores, the design chosen, fixes, ADRs, constraints, and open work.
+5. Commit deletions and fixes separately. The deletion commit's message quotes, by file, every decision reason that has no ADR.
+6. Report the deletions by kind, keeps with proof, restores, the design chosen, fixes, ADRs, constraints, edits to `rule.md`, and open work.

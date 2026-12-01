@@ -39,11 +39,18 @@ Spawn every reviewer below in one message, except as step 2 says for a verify sk
 
 **Correctness.** One adversary per model on the `arena runners` line of `~/.agents/mippmap/models.md`, at least two. If the subagent tool rejects a model, use the nearest valid model of its family, or drop the seat and add a seat on a remaining model. Give each adversary its own worktree from Code Mode `tools.opencode.worktree_create`, or `git worktree add <repo>.worktrees/<name> HEAD` when that fails, and copy the uncommitted and untracked files into it. Material: the diff command, the intent, its worktree path, and the verify skill's path when one exists.
 
-> Break this change. Work only in your worktree. Prove each finding with a run against the real code, such as a failing test, a repro script, or command output that shows the wrong behavior. When a repro needs the running app and a verify skill is given, start and stop the app with its Launch and Cleanup sections. Report each finding with a title, the exact command, the output it printed, and the output the intent requires. Leave out anything you did not run, including style, naming, structure, and risks that need a future change to matter. No findings is a valid result.
+> Break this change. Work only in your worktree.
+>
+> 1. Load the **code-best-practices** skill. For each dependency the diff touches, cause each fault its Fault models section lists.
+> 2. For a race, force the interleaving, such as pausing one process between its read and its write, instead of waiting for it to happen.
+> 3. Prove each finding with a run against the real code, such as a failing test, a repro script, or command output that shows the wrong behavior. When a repro needs the running app and a verify skill is given, start and stop the app with its Launch and Cleanup sections.
+> 4. Report each finding with a title, the exact command, the output it printed, and the output the intent requires. Keep the findings to what you ran, leaving out style, naming, structure, and risks that need a future change to matter. No findings is a valid result.
+> 5. Report every probe you ran as a row: the command, the output the intent requires, and the output it printed.
+> 6. List what you did not probe under Not covered.
 
 ## 4. Verify correctness
 
-Rerun each finding's command in that adversary's worktree. Keep a finding when the output shows the failure and the failure breaks the intent. Drop the rest. Merge findings that share a root cause. Then remove the worktrees.
+Rerun each finding's command in that adversary's worktree. Also rerun every probe whose printed output differs from the output the intent requires, even when its adversary didn't call it a finding. Treat a probe that reproduces as a finding. Keep a finding when the output shows the failure and the failure breaks the intent. Drop the rest. Merge findings that share a root cause. Then remove the worktrees.
 
 ## 5. Aggregate
 
@@ -55,4 +62,4 @@ Present the reports under these headings:
 ## Spec
 ```
 
-Open Correctness with the intent. Give each verified finding its command, output, broken intent and the adversaries that found it, then each adversary's dropped findings with the reason. End each axis with its finding count and worst issue, if any.
+Open Correctness with the intent. Give each verified finding its command, output, broken intent and the adversaries that found it, then each adversary's dropped findings with the reason. List each adversary's Not covered items at the end of Correctness, as gaps in the review. End each axis with its finding count and worst issue, if any.

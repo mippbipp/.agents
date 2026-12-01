@@ -9,7 +9,7 @@ Build one change and prove it. The input is a goal (a ticket, spec, bug report o
 
 1. **Frame.** Read the ticket or issue through the tracker `AGENTS.md` names, `GLOSSARY.md`, and the ADRs in the area. Run the **how** skill on a subsystem you don't already know. Say whether this is a feature, a bug, a refactor or a perf change, and restate the goal and the done check. A done check that is a performance number follows the **principle-explain-the-number** skill: write the claim and the result that would change it before you measure. Look for a verify skill: a `.agents/skills/verify-*/SKILL.md` in the repository.
 2. **Pin the starting point.**
-   - **Bug.** Reproduce it yourself, on the running app through the verify skill when a user can see it, otherwise with a failing test or command. When it won't reproduce, tighten the conditions or add instrumentation until it fires. Ask the user only with a specific reason you can't reach it. Then narrow the cause: list the hypotheses, use the **why** skill for regression history, and rule hypotheses out with runtime evidence until one mechanism survives.
+   - **Bug.** Reproduce it yourself, on the running app through the verify skill when a user can see it, otherwise with a failing test or command. When it won't reproduce, tighten the conditions or add instrumentation until it fires. A flaky test that passes when run alone often fails under load, so run several copies of it at once, with the repository's stress workflow when it has one. Ask the user only with a specific reason you can't reach it. Then narrow the cause: list the hypotheses, use the **why** skill for regression history, and rule hypotheses out with runtime evidence until one mechanism survives.
    - **Refactor.** Pin current behavior with a characterization test, snapshot or equivalence script before moving any structure. A type check or lint is not a pin.
    - **Feature.** Decide what proves the done check: a test at the highest seam, a verify-skill journey, or both.
    - **Perf.** Measure a baseline on a case that reproduces the slowness, per the **benchmark-checklist** skill, with strobe when the repository has a `strobe.json`. Sketch the expected cost on network, storage, memory and compute per code-best-practices, then profile and name the limiter before you plan a fix. Try fixes in this order, cheapest first, and stop at the first that meets the target: don't do the work, don't do it again, do less of it, do it later, do it when nobody is waiting, do it concurrently, do it cheaper.
@@ -38,8 +38,14 @@ When several hypotheses are open and touch different files, try them in parallel
 
 For a perf target, freeze the measurement (the bench case and its command) before the first pass, and change it only to fix a defect `benchmark-checklist` found. Only a strobe verdict of `faster` or `less` moves the check. `same`, `unclear` and `slower` revert. `underpowered` means rerun with more pairs, not revert. Set the stop as a target and a minimum number of passes, so one lucky early win can't end the run.
 
-A plateau is not a stop. Change approach instead. Keep a simplification that holds the number. Never loosen the check to declare it met. Fix reversible problems you find on the way, each in its own commit. Stop only for an irreversible action, a product call no experiment can settle, or a real dead end. Before handing back, finish the log per the show-me-your-work skill, which ends the reply with its Attention section.
+A plateau is not a stop. Change approach instead. Keep a simplification that holds the number. Never loosen the check to declare it met. Fix reversible problems you find on the way, each in its own commit. Stop only for an irreversible action, a product call no experiment can settle, or a real dead end.
+
+When the done check holds, run the review round and log both reviews. Then finish the log per the show-me-your-work skill, which ends the reply with its Attention section, and hand back with what is still open. Leave the PR to the user, or to the skill that ran build.
+
+## Review round
+
+Run the **code-review** skill against the base, in this session, since its reviewers are subagents and a subagent can't start more. Fix its findings once through steps 4 and 5, as plain units rather than keep-going passes, then run code-review again. Report what is still open after that run instead of looping.
 
 ## Reply
 
-The goal and the done check, its final state, what changed and why you chose it, the evidence (for a bug, the failing output and then the passing output, and for a perf change, the baseline, the final verdict and the limiter), what you reverted, the decision log's path and the Attention section in keep-going mode, and open decisions.
+The goal and the done check, its final state, what changed and why you chose it, the evidence (for a bug, the failing output and then the passing output, and for a perf change, the baseline, the final verdict and the limiter), what you reverted, the code-review result, open decisions, and in keep-going mode the decision log's path and the Attention section.

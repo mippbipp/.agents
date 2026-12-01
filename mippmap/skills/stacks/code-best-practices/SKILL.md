@@ -90,3 +90,5 @@ Say why in commit messages, ADRs and PR bodies. The commit message is what `git 
 - Derive the expected value from the requirement, and drive the code through its public interface with concrete input. Assert the error type callers branch on, not its message.
 - Test the negative space: valid input, invalid input, and input at each limit as it turns invalid. Test the error paths, since a mishandled signaled error causes most catastrophic failures.
 - Run real code instead of mocks where it runs locally. Inject time, randomness and IO, so a failing run replays.
+- Wait for every effect the action under test causes before asserting, such as both writes when a save also updates an index. Order concurrent steps with a signal the code gives at the point that matters, such as a deferred it resolves between its read and its write.
+- Hold a timing limit to the work itself, such as a task's CPU time, so a loaded machine can't fail it.
