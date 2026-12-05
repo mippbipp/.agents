@@ -44,7 +44,7 @@ When the done check holds, run the review round and log both reviews. Then finis
 
 ## Review round
 
-Run the **code-review** skill against the base, in this session, since its reviewers are subagents and a subagent can't start more. Fix its findings once through steps 4 and 5, as plain units rather than keep-going passes, then run code-review again. Report what is still open after that run instead of looping.
+Run the **code-review** skill against the base, in this session, since its reviewers are subagents and a subagent can't start more. Fix its verified Correctness findings, its Spec findings and its hard Standards findings once through steps 4 and 5, as plain units rather than keep-going passes, then run code-review again. Report judgement calls, and findings about work the spec leaves out, as open for the user to choose. Report what is still open after that run instead of looping.
 
 ## Reply
 
