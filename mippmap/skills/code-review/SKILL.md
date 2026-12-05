@@ -13,7 +13,7 @@ Review the diff between `HEAD` and a fixed point on three axes, reported separat
 
 ## 1. Pin the fixed point
 
-Use the fixed point the user supplied, or ask for one. Capture `git diff <fixed-point>...HEAD` and `git log <fixed-point>..HEAD --oneline`. Confirm the ref resolves and the diff is non-empty.
+Use the fixed point the user supplied, or ask for one. Capture `git diff <fixed-point>...HEAD` and `git log <fixed-point>..HEAD --oneline`. Confirm the ref resolves, the diff is non-empty, and `git status --porcelain` prints nothing, so every reviewer reads the same code. Commit or stash first.
 
 ## 2. Gather the intent, spec and standards
 

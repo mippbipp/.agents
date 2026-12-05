@@ -9,6 +9,7 @@ Find every comment and suppression in the scope, skipping generated and vendored
 3. Behavior forced by a dependency, platform, vendor or protocol we can't change. Check the claim against what the repo runs: the dependency's source or docs at its locked version, the platform's docs or the protocol's spec, or a run.
 4. A link to an open issue or RFC that explains a constraint the code can't express.
 5. A formatter ignore, or a suppression of a style-only or pedantic rule.
+6. A comment a tool reads, when deleting it changes what the tool does and no fixer restores it, such as the `# v4` tag Renovate reads after a pinned action SHA. Name the tool and what it reads.
 
 No proof, no keep.
 
@@ -28,7 +29,7 @@ Every comment that is not a keep is deleted, whatever its kind. Give every delet
 - **MUST KILL**: an excuse in our own code, such as a workaround, a swallowed error, a cast, a note that the code does something unexpected, or a suppression of a rule that catches bugs. Name the exact symbol inside the scope and the reshape that removes the need for the comment.
 - **decision**: the reason for a choice in our own code. Quote the reason.
 - **constraint**: "do not remove", "run X after Y". Check the claim first, and use the **why** skill when it needs the history. If it is false, the kind is stale. If a dependency forces it, it is keep 3. Otherwise name the check that already enforces it, or the cheapest one that would: an assertion, a type, a test, a lint rule, a CI job, a commit hook or an agent policy.
-- **tool-read**: a comment a tool parses, such as a sort-rule partition. Name the tool.
+- **tool-read**: a comment a tool parses and its fixer can rewrite, such as a sort-rule partition. Name the tool and its fixer.
 - **test intent**: belongs in a test name or assertion message. Name the test.
 
 ## Report

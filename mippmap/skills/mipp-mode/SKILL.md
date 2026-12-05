@@ -26,7 +26,7 @@ When several triggers match, load each skill. Say which skills you loaded and th
 - A codebase health pass → `improve-codebase-architecture`.
 - A subsystem you don't already know → `how`, and `why` for its history.
 - Writing or changing code → `code-best-practices`, then each `<stack>-best-practices` skill whose language the code uses, from mippmap or the repository.
-- Debugging → `principle-fix-root-causes`. Before calling work done → `principle-prove-it-works`.
+- Debugging → `principle-fix-root-causes`. Before calling work done, or before sending someone a claim about how code behaves, such as an issue or a recommendation → `principle-prove-it-works`.
 - A number you measured → `benchmark-checklist`.
 - The user says to keep going while they're away → `build`'s keep-going mode, which keeps a `show-me-your-work` log and ends with build's review round.
 - Proof a user can see → the repository's `verify-*` skill. No such skill → offer `create-verification-skill`. A feature map that no longer matches the app → `maintain-verification-skill`.
