@@ -1,6 +1,6 @@
 # Upstream
 
-Each skill in `mippmap/skills/` (including its `stacks/` folder), and each global skill in `~/.agents/skills/` listed below, is copied from an upstream skill pack or is a fork of one. The weekly or monthly review uses this table to pull upstream changes on purpose.
+Each skill in `skills/mippmap/` (including its `stacks/` folder), and each skill marked (global) below, is copied from an upstream skill pack or is a fork of one. The weekly or monthly review uses this table to pull upstream changes on purpose.
 
 | Skill | Upstream | Commit | Status | Our changes |
 | --- | --- | --- | --- | --- |

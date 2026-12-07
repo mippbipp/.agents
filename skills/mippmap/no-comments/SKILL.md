@@ -10,7 +10,7 @@ A reviewer applies [`rule.md`](rule.md) and reports. This session acts on the re
 
 The scope is the caller's files or diff, otherwise the diff against the default branch, including the working tree.
 
-1. Spawn the reviewer with the `subagent` tool, agent `general`, and the `judgment and prose` model from `~/.agents/mippmap/models.md`. Its prompt is the scope, the repository path, and "Apply `<path>/rule.md` to the scope.", with `<path>` the absolute path of this skill's folder. Nothing else. A gap in its work is a gap in `rule.md`.
+1. Spawn the reviewer with the `subagent` tool, agent `general`, and the `judgment and prose` model from `~/.agents/skills/mippmap/models.md`. Its prompt is the scope, the repository path, and "Apply `<path>/rule.md` to the scope.", with `<path>` the absolute path of this skill's folder. Nothing else. A gap in its work is a gap in `rule.md`.
 2. Audit the report against the diff, then check the scope for comments the report missed. Restore a deletion only for a keep whose proof you checked. Delete a keep whose proof fails or that you can't check. Revert any edit the reviewer made besides deleting comments. The report fails when it misses a comment in the scope, keeps one without proof, or edits anything besides comments. When it fails, fix `rule.md`, revert the reviewer's edits, and rerun once. A second failure fails the run.
 3. Act on each report row by kind:
    - **stale**: report the claim.

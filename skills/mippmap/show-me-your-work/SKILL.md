@@ -31,7 +31,7 @@ The log lives at `.scratch/<slug>.tsv` when the repository ignores `.scratch/`, 
 ## Before you hand back
 
 1. **Audit the log against the session.** Export it with `opencode session export <id>`, and read it in a subagent when it is long. Check that each of this run's rows maps to something that happened, that its evidence resolves and shows what the row claims, and that every fork, pivot or abandoned approach that shaped the work has a row. Fix gaps and false rows by appending rows that supersede them.
-2. **Get a review from the other model family.** Spawn a subagent with the `subagent` tool, agent `explore`, and the first entry on the `arena cross-judge pool` line of `~/.agents/mippmap/models.md` whose family differs from yours. Its prompt is the log path, the session id, and this brief:
+2. **Get a review from the other model family.** Spawn a subagent with the `subagent` tool, agent `explore`, and the first entry on the `arena cross-judge pool` line of `~/.agents/skills/mippmap/models.md` whose family differs from yours. Its prompt is the log path, the session id, and this brief:
 
    > Read the decision log and the session it records (`opencode session export <id>`). Flag what the user should look at: decisions with weak or missing evidence, checks skipped or claimed without proof in the session, choices that look risky in hindsight (premature, scope-creeping, or hiding a symptom), and anything a quick skim would miss. Point each flag at a row or a moment in the session. Don't redo the work. "No flags" is a valid answer.
 

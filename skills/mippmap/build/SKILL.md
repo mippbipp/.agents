@@ -1,6 +1,7 @@
 ---
 name: build
 description: "Build a feature, fix a bug, refactor or make something faster, and prove it against a done check. Use when work starts on a ticket, spec, bug, slowness or goal."
+disable-model-invocation: true
 ---
 
 # Build
@@ -19,7 +20,7 @@ Build one change and prove it. The input is a goal (a ticket, spec, bug report o
    - A refactor commits the subtraction, then the reshape. Move every caller of a changed API and delete the old one in the same change.
    - Every line traces to evidence. Revert what a refuted hypothesis motivated. A guard that "might help" doesn't ship, per the **principle-fix-root-causes** skill.
 
-   Write a unit yourself when it is about one file, or a few lines once a bug's cause is known. Delegate the rest once step 3 has fixed the shape. Spawn one subagent per unit with the `subagent` tool, agent `general`, and the `implementer` model from `~/.agents/mippmap/models.md`, or the `mechanical edits` model for a rename or move with no decisions in it. Units that touch disjoint files can run at once. Its prompt is the unit, the shape from step 3, the files it may touch, the unit's check, the repository path, and this brief:
+   Write a unit yourself when it is about one file, or a few lines once a bug's cause is known. Delegate the rest once step 3 has fixed the shape. Spawn one subagent per unit with the `subagent` tool, agent `general`, and the `implementer` model from `~/.agents/skills/mippmap/models.md`, or the `mechanical edits` model for a rename or move with no decisions in it. Units that touch disjoint files can run at once. Its prompt is the unit, the shape from step 3, the files it may touch, the unit's check, the repository path, and this brief:
 
    > Implement this unit in the files listed, to the shape given. Don't change the shape. When it doesn't fit, stop and say why. Load the **code-best-practices** and **principle-fix-root-causes** skills, then each `<stack>-best-practices` skill whose language or library these files use, such as **typescript-best-practices** or **rust-best-practices**, from mippmap or the repository. Run the unit's check, and report the diff summary and the check's output. Don't commit.
 

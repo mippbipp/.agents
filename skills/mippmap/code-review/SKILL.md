@@ -1,6 +1,7 @@
 ---
 name: code-review
 description: "Review changes since a fixed point across correctness, documented standards and the originating spec. Use when reviewing a branch, PR or work in progress."
+disable-model-invocation: true
 ---
 
 # Code review
@@ -29,7 +30,7 @@ Look for a verify skill: a `.agents/skills/verify-*/SKILL.md` in the repository.
 
 Spawn every reviewer below in one message, except as step 2 says for a verify skill, with the `subagent` tool and agent `general`. Each prompt is the material named and its brief, with `<code-review>` and `<no-comments>` the absolute paths of this skill's folder and the **no-comments** skill's folder. Add nothing else.
 
-**Standards.** Model: the `judgment and prose` line of `~/.agents/mippmap/models.md`. Material: the diff command, the commit list and the standards files.
+**Standards.** Model: the `judgment and prose` line of `~/.agents/skills/mippmap/models.md`. Material: the diff command, the commit list and the standards files.
 
 > Report every place this diff breaks a rule written in the listed standards files, by file or hunk, citing the file and the rule. Then check the diff against `<code-review>/smells.md`, the **code-best-practices** skill, and each `<stack>-best-practices` skill whose language or library the diff uses, from mippmap or the repository. Name each smell or rule with the hunk. Where a listed standards file and a skill disagree, the standards file wins. Mark documented-rule breaches as hard and smells as judgement calls. Skip what a linter, formatter or type checker in the repository enforces. Then apply `<no-comments>/rule.md`, report only, with the scope set to the comments this diff adds or changes. Then apply the **clean-copy** skill, report only, to the user-facing strings this diff adds or changes. Edit no file. Keep the report under 400 words.
 
@@ -37,7 +38,7 @@ Spawn every reviewer below in one message, except as step 2 says for a verify sk
 
 > Report every requirement in the spec that this diff misses or only partly implements, every requirement it implements wrongly, and every change the spec does not ask for. Quote the spec line for each finding. When a verify skill is given, drive each requirement a user can see through it, following its Launch, Drive, Evidence and Cleanup sections, and attach the evidence to that requirement's finding or pass. A requirement it can't drive stays a reading finding, and says so. Edit no source file. Keep the report under 400 words, evidence paths not counted. With no spec given, report that and stop.
 
-**Correctness.** One adversary per model on the `arena runners` line of `~/.agents/mippmap/models.md`, at least two. If the subagent tool rejects a model, use the nearest valid model of its family, or drop the seat and add a seat on a remaining model. Give each adversary its own worktree from Code Mode `tools.opencode.worktree_create`, or `git worktree add <repo>.worktrees/<name> HEAD` when that fails, and copy the uncommitted and untracked files into it. Material: the diff command, the intent, its worktree path, and the verify skill's path when one exists.
+**Correctness.** One adversary per model on the `arena runners` line of `~/.agents/skills/mippmap/models.md`, at least two. If the subagent tool rejects a model, use the nearest valid model of its family, or drop the seat and add a seat on a remaining model. Give each adversary its own worktree from Code Mode `tools.opencode.worktree_create`, or `git worktree add <repo>.worktrees/<name> HEAD` when that fails, and copy the uncommitted and untracked files into it. Material: the diff command, the intent, its worktree path, and the verify skill's path when one exists.
 
 > Break this change. Work only in your worktree.
 >

@@ -1,6 +1,7 @@
 ---
 name: rust-review
 description: "Review Rust code for safety, error handling, API design and idiom, and report prioritized findings that each cite a rule and show the fix. Use when asked to review, audit or check Rust files, a module, a crate or a diff."
+disable-model-invocation: true
 ---
 
 # Rust review

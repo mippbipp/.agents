@@ -14,7 +14,7 @@ Every candidate gets the same task, so the task is the contract. A caller may gi
 
 1. State the artifact each candidate is producing.
 2. Derive the rubric, 3-6 concrete gradeable criteria for what success looks like on *this* task. It is the picker's tool in Phase D. Candidates only see the task.
-3. Pick the runners from the `arena runners` line in `~/.agents/mippmap/models.md`, or the line the calling skill names. Pass each entry as the subagent `model`, variant included. An `auto` or `inherit-parent` entry is the parent model, so omit `model`. If the subagent tool rejects a model, use the nearest valid model of the same family from its error or drop the seat, keep at least two runners, and say so. The families are `kiro/claude-*` and `kiro/gpt-*`. Spawn more runners for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive.
+3. Pick the runners from the `arena runners` line in `~/.agents/skills/mippmap/models.md`, or the line the calling skill names. Pass each entry as the subagent `model`, variant included. An `auto` or `inherit-parent` entry is the parent model, so omit `model`. If the subagent tool rejects a model, use the nearest valid model of the same family from its error or drop the seat, keep at least two runners, and say so. The families are `kiro/claude-*` and `kiro/gpt-*`. Spawn more runners for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive.
 4. Give each candidate its own output location (a git worktree from Code Mode `tools.opencode.worktree_create` for code, otherwise `/tmp/opencode/arena-<slug>/candidate-<n>/`), per the **principle-separate-before-serializing-shared-state** skill.
 
 ## Phase B: Fan out

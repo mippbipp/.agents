@@ -1,6 +1,7 @@
 ---
 name: code-best-practices
 description: "Rules for writing, changing or reviewing code in any language: limits, error kinds, assertions, boundaries, types, fault models, performance sketches, names and tests."
+disable-model-invocation: true
 ---
 
 # Code best practices
