@@ -36,7 +36,7 @@ When several triggers match, load each skill. Say which skills you loaded and th
 - Comments to clean up in a diff or files → `no-comments`.
 - Reviewing a branch or PR → `code-review` against its base. Rust files outside a branch review → `rust-review`.
 - A change that is hard to reverse: a destructive migration, a published API, deleted data, or shared code many callers use → `blast-radius`.
-- Shipping → `open-pr`. Checks or review comments on an open PR → `open-pr` from step 7.
+- Shipping → `open-pr`. New commits or a body rewrite for an open PR → `open-pr` from step 5. Checks or review comments on an open PR → `open-pr` from step 7.
 - A session that went wrong → `retro`. When a mistake repeats, add a check, such as a test, a lint rule or a hook, before you add another instruction.
 
 **Writing**

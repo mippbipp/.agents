@@ -43,6 +43,7 @@ The goals, in order, are safety, performance and experience. When two rules pull
 
 - For each dependency (disk, network, database, a third-party API, another service), write down what it can do wrong: fail, time out, return stale or partial data, repeat, reorder, or lie. Design so each fault leaves the guarantees intact. Safety belongs to the whole system, not to its parts.
 - Put time, randomness, network and the filesystem behind interfaces that a test can drive deterministically.
+- Code that copies a dependency's behavior drifts from it, such as a validator for the keys a decoder delivers, or a ranking that copies a library's sort. Pin the two with a differential test that runs both over the whole input space or a generated sample and asserts they agree.
 
 ### Shape
 

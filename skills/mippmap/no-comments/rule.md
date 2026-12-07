@@ -10,6 +10,7 @@ Find every comment and suppression in the scope, skipping generated and vendored
 4. A link to an open issue or RFC that explains a constraint the code can't express.
 5. A formatter ignore, or a suppression of a style-only or pedantic rule.
 6. A comment a tool reads, when deleting it changes what the tool does and no fixer restores it, such as the `# v4` tag Renovate reads after a pinned action SHA. Name the tool and what it reads.
+7. In a repository the user doesn't own, a comment that follows a convention its existing code uses, such as a section header its sibling files share. Name a file that shows the convention.
 
 No proof, no keep.
 
