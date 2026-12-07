@@ -21,6 +21,7 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 - **Tool economy**: did the agent make expensive tool calls that could be streamlined? Is there any custom tooling (CLI's, MCP's) that is particularly token-inefficient? _Use when_ the agent made an expensive tool call.
 - **No-ops**: look for instructions in steering files that don't modify the agent's behavior. _Use when_ the steering files are large and unwieldy.
 - **Information access**: look for opportunities to increase the agent's access to information. Teeing dev server logs, readonly access to third-party services. _Use when_ a crucial piece of information was not available to the agent.
+- **Skills**: did a loaded skill steer the agent wrong or miss a case? Did a skill that matched the task never load? Fix the skill's step, or its trigger in its description or in a router skill such as mipp-mode. _Use when_ a mistake traces back to a skill's wording, or to a skill that didn't load.
 
 4. Present these candidates to the user, in order of severity.
 
@@ -42,3 +43,5 @@ You have access to several files in the repo:
 - `CODING_STANDARDS.md`: this file is read during review, not implementation. Add **navigation pointers** to docs folders if the standards file gets more than 1,000 lines long.
 - Docs: use docs as references files, pointed to by other files. Look for existing docs before writing new ones.
 - Skills: use skills for docs (since their description goes into the agent's context window), or for user-invoked commands. Follow the advice in the `writing-for-agents` skill.
+
+In a repo the user doesn't own, change only the user's global `AGENTS.md` and skills. Propose changes to the repo itself as a PR to that repo.
