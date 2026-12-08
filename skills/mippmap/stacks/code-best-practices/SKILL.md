@@ -42,6 +42,7 @@ The goals, in order, are safety, performance and experience. When two rules pull
 ### Fault models
 
 - For each dependency (disk, network, database, a third-party API, another service), write down what it can do wrong: fail, time out, return stale or partial data, repeat, reorder, or lie. Design so each fault leaves the guarantees intact. Safety belongs to the whole system, not to its parts.
+- Make each write safe to repeat. When one owner holds the whole state, write the whole value, such as `layout.set(dashboard, [header, chart, table])` in place of an insert and a remove. A retry or a crash between steps then leaves no half-applied change. When several writers each contribute, such as to a counter or a log, send events with an id the receiver deduplicates. A whole-value write there would erase another writer's change.
 - Put time, randomness, network and the filesystem behind interfaces that a test can drive deterministically.
 - Code that copies a dependency's behavior drifts from it, such as a validator for the keys a decoder delivers, or a ranking that copies a library's sort. Pin the two with a differential test that runs both over the whole input space or a generated sample and asserts they agree.
 
@@ -49,7 +50,7 @@ The goals, in order, are safety, performance and experience. When two rules pull
 
 - Keep functions within the repository's line limit. To split one, keep the control flow (`if`, `switch`, `match`) in the parent and move straight-line work into helpers: push `if`s up and `for`s down. The parent holds the state in locals, and the helpers compute what should change and stay pure.
 - Declare each variable in the smallest scope, next to its use, and check a value close to where you use it.
-- Give each piece of state one owner, with no copies or aliases.
+- Give each piece of state one owner, with no copies or aliases. To choose between storing a value and computing it, ask whether it should change when its inputs change. If it should, compute it from the inputs. If it shouldn't, it is a historical fact, such as the price on a past receipt, so store it. A private cache that can be rebuilt is fine.
 - Make each decision in one place and pass the result.
 - Return the simplest type that works, because every extra case branches at each call site. Nothing beats a boolean, a boolean beats a value, a value beats an optional value, and an optional value beats a fallible one.
 - Split compound conditions into nested branches, and state them positively: `index < count`.

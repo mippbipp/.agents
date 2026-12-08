@@ -4,11 +4,11 @@ My `~/.agents` directory. [`mippbipp/conf.nix`](https://github.com/mippbipp/conf
 
 - `skills/`: global skills. OpenCode and other agents find `~/.agents/skills` on their own, in every directory.
 - `skills/mippmap/`: my own skill pack, inspired by Matt Pocock's skills and pstack. See [mippmap](#mippmap).
-- [`UPSTREAM.md`](UPSTREAM.md) records the upstream path and commit for every skill copied or forked from an upstream pack, and what a fork changed. It covers the mippmap skills and the global skills `clean-copy`, `grilling`, `grill-me`, `handoff`, `prototype`, `research`, `retro`, `unslop`, `wizard` and `writing-for-agents`. Upstream repos aren't kept locally. A review compares the recorded commit with upstream head.
+- [`UPSTREAM.md`](UPSTREAM.md) records the upstream path and commit for every skill copied or forked from an upstream pack, and what a fork changed. It covers the mippmap skills and the global skills `clean-copy`, `decisions`, `grilling`, `grill-me`, `handoff`, `ketchup`, `prototype`, `research`, `retro`, `unslop`, `wizard` and `writing-for-agents`. Upstream repos aren't kept locally. A review compares the recorded commit with upstream head.
 
 ## mippmap
 
-mippmap joins [Matt Pocock's skills](https://github.com/mattpocock/skills) and [poteto's pstack](https://github.com/cursor/plugins/tree/main/pstack) into one pack, so each topic has one rule. The two packs overlap and sometimes disagree.
+mippmap joins [Matt Pocock's skills](https://github.com/mattpocock/skills), [poteto's pstack](https://github.com/cursor/plugins/tree/main/pstack), and [Kit's skills](https://skills.kitlangton.com) into one pack.
 
 - Each folder in `skills/mippmap/` is one skill, written for OpenCode. `skills/mippmap/stacks/` holds the `<stack>-best-practices` skills and their reviewers, one per language, after `code-best-practices`. A skill holds every instruction its run needs, including the full brief for each subagent it spawns. The caller only passes the scope.
 - `skills/mippmap/models.md` sets the model for each subagent role. A skill names its role's line, such as `arena runners`, and reads it from this file.

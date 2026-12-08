@@ -15,7 +15,7 @@ The scope is the caller's files or diff, otherwise the diff against the default 
 3. Act on each report row by kind:
    - **stale**: report the claim.
    - **dead config**: delete the override.
-   - **MUST KILL**: fix it at the root cause, per **principle-fix-root-causes**, and remove every workaround the comment excused. When a fix needs a new shape, run **architect** once for all of them, then implement it. Stay in scope and report the rest. A fix adds no cast or suppression. When a fix can't do without one, report the item open.
+   - **MUST KILL**: fix it at the root cause, per **principle-fix-root-causes**, and remove every workaround the comment excused. When a fix needs a new shape, run **architect** once for all of them, and shape each fix per **principle-redesign-from-first-principles**, then implement it. When the comment blames a limit in a dependency, check the limit with **why-not** before you keep the workaround. Stay in scope and report the rest. A fix adds no cast or suppression. When a fix can't do without one, report the item open.
    - **decision**: apply the ADR test in **domain-modeling**. Write an ADR in its format when the decision passes, otherwise put the reason in the commit message.
    - **constraint**: name the check that already enforces it. Otherwise propose the cheapest check that would, and add it only with the caller's approval, which an unattended run needs in advance. Without approval, delete the comment and report the constraint open.
    - **tool-read**: run the tool's fixer and prove the rewrite changes no behavior.

@@ -62,10 +62,12 @@ When designing an interface, ask:
 
 - **Depth is a property of the interface, not the implementation.** A deep module can be internally composed of small, mockable, swappable parts; they just aren't part of the interface. A module can have **internal seams** (private to its implementation, used by its own tests) as well as the **external seam** at its interface.
 - **The deletion test.** Imagine deleting the module. If complexity vanishes, it was a pass-through. If complexity reappears across N callers, it was earning its keep.
+- **The change test.** A module hides one decision that may change, such as storage, wire format, key layout, a TTL or a retry policy. Change that decision and count the callers outside the module that must change too. Each one is a leak. A module that hides no decision fails the deletion test.
 - **The interface is the test surface.** Callers and tests cross the same seam. If you want to test *past* the interface, the module is probably the wrong shape.
 - **One adapter means a hypothetical seam. Two adapters means a real one.** Don't introduce a seam unless something actually varies across it.
 - **One owner per piece of state.** When two modules write the same state or keep their own copy, an edit to one can't see the other and their rules diverge. Others read it or ask the owner to change it.
 - **One way to do each task.** When a design supports two ways, each keeps gaining callers, because the next contributor copies whichever it finds first. Keep one and move callers off the rest.
+- **One parameter per independent axis.** When choices vary independently, such as which table, which format and whether to compress, give each its own named parameter: `exportData({ table: "orders", format: "csv", gzip: true })`. A sibling function per combination, or a trailing positional boolean, ties the axes together, and every new value multiplies the interface.
 
 ## Designing for testability
 

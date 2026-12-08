@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 The branch holds one change that `code-review` has passed. Unrelated work goes on its own branch first.
 
-1. **Commits.** Rebase into small commits that each build and pass on their own, in the order that proves the change: a failing repro before its fix, a subtraction before a reshape. Follow the repository's commit message style from `git log`.
+1. **Commits.** List the branch's commits with `git log --oneline $(git merge-base origin/<base> HEAD)..HEAD`, and check that each one belongs to this change. Move unrelated work to its own branch, and drop commits the base already shipped, such as those left from an old base. Then rebase into small commits that each build and pass on their own, in the order that proves the change: a failing repro before its fix, a subtraction before a reshape. Follow the repository's commit message style from `git log`.
 2. **Follow-ups.** Stack each dependent change on its own branch with this branch as its base.
 3. **Blast radius.** When the change is a one-way door (a destructive migration, a published API or contract, deleted data, or shared code many callers rely on), run the **blast-radius** skill and fix what it confirms with the **build** skill before going on.
 4. **Title.** Use `type(scope): subject`, naming the real symbol when one carries the change. A repository rule wins over this format.

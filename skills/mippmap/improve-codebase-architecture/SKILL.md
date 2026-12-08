@@ -24,17 +24,24 @@ This command is _informed_ by the project's domain model and built on a shared d
 
 Read the project's domain glossary (`GLOSSARY.md`) and any ADRs in the area you're touching first.
 
-Then spawn a sub-agent with a fresh context window to walk the codebase. Don't follow rigid heuristics; explore organically and note where you experience friction:
+Then pin the commit: record `git rev-parse HEAD`, so every worker reads the same code and every finding cites lines at that SHA.
 
-- Where does understanding one concept require bouncing between many small modules?
-- Where are modules **shallow**, with an interface nearly as complex as the implementation?
-- Where have pure functions been extracted just for testability, but the real bugs hide in how they're called (no **locality**)?
-- Where do tightly-coupled modules leak across their seams?
-- Which parts of the codebase are untested, or hard to test through their current interface?
+Spawn one worker per lens below, all in one message, with the `subagent` tool and agent `explore`. On a large codebase, also slice each lens by area. Lenses overlap on purpose: when several workers land on the same spot, rank it higher.
 
-Apply the **deletion test** to anything you suspect is shallow: would deleting it concentrate complexity, or just move it? A "yes, concentrates" is the signal you want.
+- **Depth.** Where does understanding one concept require bouncing between many small modules? Where are modules **shallow**, with an interface nearly as complex as the implementation? Where have pure functions been extracted just for testability, while the real bugs hide in how they're called (no **locality**)? Which parts are untested, or hard to test through their current interface? Apply the **deletion test** to each suspect.
+- **Leaks.** The change test from codebase-design: change the decision a module hides and count the callers outside it that must change.
+- **Reader load.** The principle-minimize-reader-load rules: layers that only forward, state that could be derived, and local copies of what the repository or framework already provides.
+- **Inversion.** How would you delete 40 to 50% of this area and keep the exact same behavior?
+
+Each prompt is the lens, the area, the repository path, the pinned SHA, and this brief:
+
+> Find where this codebase's structure causes friction, through the lens given. Load the **codebase-design** skill first, and the **principle-minimize-reader-load** skill for the reader-load lens, and use their vocabulary. Before you report a finding, try to disprove it: look for a test, a guard, an ADR in `docs/adr/` or a comment that makes the shape intentional. Report only the findings that survive, at most 6, each with its `file:line` at the pinned SHA, the friction it causes, and what you checked to disprove it. No findings is a valid result.
+
+Judge the reports yourself. Open each finding's cited lines, drop the ones that are false or intentional, and group the survivors into candidates, each a small, focused refactor. The step is done when every finding left cites a `file:line` at the pinned SHA and has survived your check.
 
 ### 2. Present candidates as an HTML report
+
+When no finding survives, skip the report and tell the user the area is clean. A pass that finds nothing is a good result.
 
 Write a self-contained HTML file to the OS temp directory so nothing lands in the repo. Resolve the temp dir from `$TMPDIR`, falling back to `/tmp` (or `%TEMP%` on Windows), and write to `<tmpdir>/architecture-review-<timestamp>.html` so each run gets a fresh file. Open it for the user (`xdg-open <path>` on Linux, `open <path>` on macOS, `start <path>` on Windows) and tell them the absolute path.
 

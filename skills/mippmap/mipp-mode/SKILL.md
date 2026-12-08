@@ -23,10 +23,13 @@ When several triggers match, load each skill. Say which skills you loaded and th
 
 - A ticket, bug, goal or slowness to fix → `build`, with a done check. A whole spec → `implement-spec`. A list of tickets that each ship as their own PR → `implement-spec`'s queue.
 - Code that crosses a function boundary, or a design question → `architect`. Several candidates of any artifact → `arena`.
+- A new requirement that doesn't fit the current design → `principle-redesign-from-first-principles`.
 - A codebase health pass → `improve-codebase-architecture`.
+- Code that's hard to trace, or a check on whether a change made code simpler → `principle-minimize-reader-load`.
 - A subsystem you don't already know → `how`, and `why` for its history.
+- A tool, API, library or model limit that blocks the goal, or a workaround you're about to accept for one → `why-not`.
 - Writing or changing code → `code-best-practices`, then each `<stack>-best-practices` skill whose language the code uses, from mippmap or the repository.
-- Debugging → `principle-fix-root-causes`. Before calling work done, or before sending someone a claim about how code behaves, such as an issue or a recommendation → `principle-prove-it-works`.
+- Debugging → `principle-fix-root-causes`. Two or more fixes that share one premise have failed the same check → `principle-attack-the-premise`. Before calling work done, or before sending someone a claim about how code behaves, such as an issue or a recommendation → `principle-prove-it-works`.
 - A number you measured → `benchmark-checklist`.
 - The user says to keep going while they're away → `build`'s keep-going mode, which keeps a `show-me-your-work` log and ends with build's review round.
 - Proof a user can see → the repository's `verify-*` skill. No such skill → offer `create-verification-skill`. A feature map that no longer matches the app → `maintain-verification-skill`.
