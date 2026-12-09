@@ -1,0 +1,100 @@
+import { afterEach, expect, test } from "bun:test";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
+const SCRIPT = resolve(import.meta.dir, "../skills/mippmap/scripts/worktree.sh");
+const dirs: string[] = [];
+
+afterEach(() => {
+  for (const dir of dirs.splice(0)) rmSync(dir, { force: true, recursive: true });
+});
+
+function sh(cwd: string, ...args: string[]) {
+  const result = Bun.spawnSync(args, { cwd, env: { ...process.env, GIT_CONFIG_GLOBAL: "/dev/null" } });
+  return { code: result.exitCode, err: result.stderr.toString(), out: result.stdout.toString() };
+}
+
+// A repository with a committed file, an ignored node_modules, an uncommitted edit and an untracked file.
+function repo() {
+  const parent = mkdtempSync(join(tmpdir(), "worktree-test-"));
+  dirs.push(parent);
+  const dir = join(parent, "repo");
+  mkdirSync(join(dir, "pkg", "node_modules", "dep"), { recursive: true });
+  writeFileSync(join(dir, ".gitignore"), "node_modules/\n");
+  writeFileSync(join(dir, "pkg", "a.txt"), "one\n");
+  writeFileSync(join(dir, "pkg", "node_modules", "dep", "index.js"), "module.exports = 1\n");
+  for (const args of [
+    ["git", "init", "-q", "-b", "main"],
+    ["git", "add", "."],
+    ["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", "commit", "-qm", "init"],
+  ]) {
+    expect(sh(dir, ...args).code).toBe(0);
+  }
+  writeFileSync(join(dir, "pkg", "a.txt"), "one\nuncommitted\n");
+  writeFileSync(join(dir, "pkg", "untracked.txt"), "new\n");
+  return dir;
+}
+
+test("create --carry copies uncommitted files and node_modules, and patch shows only the worktree's own edits", () => {
+  const dir = repo();
+  const made = sh(dir, "bash", SCRIPT, "create", "child", "--carry");
+  expect(made.code).toBe(0);
+  const path = made.out.trim();
+  expect(path).toBe(`${dir}.worktrees/child`);
+  expect(readFileSync(join(path, "pkg", "a.txt"), "utf8")).toBe("one\nuncommitted\n");
+  expect(readFileSync(join(path, "pkg", "untracked.txt"), "utf8")).toBe("new\n");
+  expect(existsSync(join(path, "pkg", "node_modules", "dep", "index.js"))).toBe(true);
+  expect(sh(dir, "bash", SCRIPT, "patch", path).out).toBe("");
+
+  writeFileSync(join(path, "pkg", "a.txt"), "one\nuncommitted\nchild\n");
+  writeFileSync(join(path, "pkg", "child.txt"), "from child\n");
+  writeFileSync(join(path, "pkg", "node_modules", "dep", "cache"), "ignored\n");
+  const patch = sh(dir, "bash", SCRIPT, "patch", path).out;
+  expect(patch).toContain("+child");
+  expect(patch).toContain("pkg/child.txt");
+  expect(patch).not.toContain("+uncommitted");
+  expect(patch).not.toContain("untracked.txt");
+  expect(patch).not.toContain("node_modules");
+
+  const applied = Bun.spawnSync(["git", "apply"], { cwd: dir, stdin: new TextEncoder().encode(patch) });
+  expect(applied.exitCode).toBe(0);
+  expect(readFileSync(join(dir, "pkg", "a.txt"), "utf8")).toBe("one\nuncommitted\nchild\n");
+  expect(readFileSync(join(dir, "pkg", "child.txt"), "utf8")).toBe("from child\n");
+});
+
+test("remove refuses a worktree with changes until --force, then deletes it and the empty parent", () => {
+  const dir = repo();
+  const path = sh(dir, "bash", SCRIPT, "create", "child").out.trim();
+  writeFileSync(join(path, "pkg", "a.txt"), "changed\n");
+  const refused = sh(dir, "bash", SCRIPT, "remove", path);
+  expect(refused.code).toBe(1);
+  expect(refused.err).toContain("has changes");
+  expect(existsSync(path)).toBe(true);
+  expect(sh(dir, "bash", SCRIPT, "remove", path, "--force").code).toBe(0);
+  expect(existsSync(path)).toBe(false);
+  expect(existsSync(`${dir}.worktrees`)).toBe(false);
+  expect(sh(dir, "git", "worktree", "list").out.trim().split("\n")).toHaveLength(1);
+});
+
+test("remove refuses the main checkout", () => {
+  const dir = repo();
+  const refused = sh(dir, "bash", SCRIPT, "remove", dir, "--force");
+  expect(refused.code).toBe(1);
+  expect(refused.err).toContain("is not under");
+  expect(existsSync(join(dir, "pkg", "a.txt"))).toBe(true);
+});
+
+test("create --carry refuses a base other than HEAD", () => {
+  const dir = repo();
+  expect(sh(dir, "git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", "commit", "-qam", "two").code).toBe(0);
+  const refused = sh(dir, "bash", SCRIPT, "create", "child", "--carry", "--base", "HEAD~1");
+  expect(refused.code).toBe(1);
+  expect(refused.err).toContain("--carry needs --base");
+});
+
+test("create --branch makes a branch the worktree has checked out", () => {
+  const dir = repo();
+  const path = sh(dir, "bash", SCRIPT, "create", "ticket", "--branch", "ticket-1").out.trim();
+  expect(sh(path, "git", "branch", "--show-current").out.trim()).toBe("ticket-1");
+});

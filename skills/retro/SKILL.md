@@ -25,6 +25,8 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 
 4. Present these candidates to the user, in order of severity.
 
+5. For each approved edit to a skill or an `AGENTS.md`, offer the **eval** skill before you commit it.
+
 ## Reference
 
 ### Implementation vs Review

@@ -41,6 +41,7 @@ When several triggers match, load each skill. Say which skills you loaded and th
 - A change that is hard to reverse: a destructive migration, a published API, deleted data, or shared code many callers use → `blast-radius`.
 - Shipping → `open-pr`. New commits or a body rewrite for an open PR → `open-pr` from step 5. Checks or review comments on an open PR → `open-pr` from step 7.
 - A session that went wrong → `retro`. When a mistake repeats, add a check, such as a test, a lint rule or a hook, before you add another instruction.
+- A skill or `AGENTS.md` edit to keep → `eval`. An audit of the agent prose in a repository or the skill pack → `no-prose`.
 
 **Writing**
 
@@ -62,6 +63,10 @@ When several triggers match, load each skill. Say which skills you loaded and th
 - Stopping, pausing or resuming → `pause`.
 - Work moving to another harness, directory or person → `handoff`.
 - A project with no `docs/agents/` → `setup-skills`, once.
+
+## Subagents
+
+Spawn every `general` subagent into its own worktree or output directory, per `~/.agents/skills/mippmap/worktrees.md`. That includes the subagents you spawn yourself to split a skill's work.
 
 ## The flow
 

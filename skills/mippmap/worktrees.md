@@ -1,0 +1,28 @@
+# Subagent worktrees
+
+Spawn every `general` subagent into its own worktree, so a mistake in one subagent can't touch another agent's files or yours. A subagent whose work is a file outside the repository, such as an arena candidate, gets its own output directory instead. Read-only `explore` subagents share the checkout.
+
+## Make the worktree
+
+`~/.agents/skills/mippmap/scripts/worktree.sh create <name>` prints the path of a new worktree, `<main checkout>.worktrees/<name>`. Name it `<skill>-<slug>-<n>`, so names don't collide within a run.
+
+- `--repo <checkout>` starts it from that checkout's `HEAD` instead of the current directory's. Pass it when the work happens in another worktree, such as a ticket's.
+- `--base <ref>` starts it at another commit.
+- `--branch <branch>` checks out a new branch, for a subagent that commits or pushes. Without it the worktree is detached.
+- `--carry` copies the checkout's uncommitted and untracked files, for a subagent whose work builds on them.
+
+The worktree gets a reflinked copy of every `node_modules` directory, so tools run without a reinstall. Submodules are empty in it. `~/.agents` still resolves to the main checkout's copy, so skills load.
+
+## Spawn the subagent into it
+
+1. Spawn the subagent with the `subagent` tool, the agent and model the skill names, and the prompt `Reply "ready". Run no tools.`
+2. When its ready arrives, call `tools.opencode.session.move({ sessionID, directory })` in Code Mode with its session ID and the worktree path. A move fails while the subagent is still running. After the move, its shell and file tools start in the worktree.
+3. Send the skill's prompt by calling `subagent` again with that `sessionID`. The prompt names the worktree path as the repository.
+
+For a fan-out, spawn every subagent in one message, then move each one and send its prompt as its ready arrives. When a move fails after the ready, say so, and start that prompt with `Work only in <path>, and use absolute paths under it.`
+
+## Collect the work
+
+- `worktree.sh patch <path>` prints everything the subagent changed since `create`, new files included. It leaves out carried files and gitignored files such as caches. Read the patch, then apply the hunks the skill accepts with `git -C <checkout> apply`.
+- For a subagent that committed on a branch, merge or cherry-pick the branch instead.
+- `worktree.sh remove <path>` deletes the worktree, and refuses while its patch is not empty. Add `--force` once you have applied, merged or discarded the work. Remove every worktree the run made before you reply. Name any worktree you keep, and say why.

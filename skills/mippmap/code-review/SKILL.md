@@ -28,7 +28,7 @@ Look for a verify skill: a `.agents/skills/verify-*/SKILL.md` in the repository.
 
 ## 3. Run the axes
 
-Spawn every reviewer below in one message, except as step 2 says for a verify skill, with the `subagent` tool and agent `general`. Each prompt is the material named and its brief, with `<code-review>` and `<no-comments>` the absolute paths of this skill's folder and the **no-comments** skill's folder. Add nothing else.
+Spawn every reviewer below in one message, except as step 2 says for a verify skill, with the `subagent` tool and agent `general`. Spawn each into its own worktree, per `~/.agents/skills/mippmap/worktrees.md`, without `--carry`, since step 1 left the tree clean. Each prompt is the material named, its worktree path and its brief below, with `<code-review>` and `<no-comments>` the absolute paths of this skill's folder and the **no-comments** skill's folder. Add nothing else.
 
 **Standards.** Model: the `judgment and prose` line of `~/.agents/skills/mippmap/models.md`. Material: the diff command, the commit list and the standards files.
 
@@ -38,7 +38,7 @@ Spawn every reviewer below in one message, except as step 2 says for a verify sk
 
 > Report every requirement in the spec that this diff misses or only partly implements, every requirement it implements wrongly, and every change the spec does not ask for. Quote the spec line for each finding. When a verify skill is given, drive each requirement a user can see through it, following its Launch, Drive, Evidence and Cleanup sections, and attach the evidence to that requirement's finding or pass. A requirement it can't drive stays a reading finding, and says so. Edit no source file. Keep the report under 400 words, evidence paths not counted. With no spec given, report that and stop.
 
-**Correctness.** One adversary per model on the `arena runners` line of `~/.agents/skills/mippmap/models.md`, at least two. If the subagent tool rejects a model, use the nearest valid model of its family, or drop the seat and add a seat on a remaining model. Give each adversary its own worktree from Code Mode `tools.opencode.worktree_create`, or `git worktree add <repo>.worktrees/<name> HEAD` when that fails, and copy the uncommitted and untracked files into it. Material: the diff command, the intent, its worktree path, and the verify skill's path when one exists.
+**Correctness.** One adversary per model on the `arena runners` line of `~/.agents/skills/mippmap/models.md`, at least two. If the subagent tool rejects a model, use the nearest valid model of its family, or drop the seat and add a seat on a remaining model. Material: the diff command, the intent, and the verify skill's path when one exists.
 
 > Break this change. Work only in your worktree.
 >
@@ -51,7 +51,7 @@ Spawn every reviewer below in one message, except as step 2 says for a verify sk
 
 ## 4. Verify correctness
 
-Rerun each finding's command in that adversary's worktree. Also rerun every probe whose printed output differs from the output the intent requires, even when its adversary didn't call it a finding. Treat a probe that reproduces as a finding. Keep a finding when the output shows the failure and the failure breaks the intent. Drop the rest. Merge findings that share a root cause. Then remove the worktrees.
+Rerun each finding's command in that adversary's worktree. Also rerun every probe whose printed output differs from the output the intent requires, even when its adversary didn't call it a finding. Treat a probe that reproduces as a finding. Keep a finding when the output shows the failure and the failure breaks the intent. Drop the rest. Merge findings that share a root cause. Then discard and remove every reviewer's worktree, since the review fixes nothing.
 
 ## 5. Aggregate
 

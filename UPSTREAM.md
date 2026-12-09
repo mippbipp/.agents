@@ -38,6 +38,8 @@ Each skill in `skills/mippmap/` (including `stacks/`), and each skill marked (gl
 | `codebase-design` | `mattpocock/skills` `skills/engineering/codebase-design/`, and `skills.kitlangton.com` `skills/api-design/SKILL.md` | `4ae2317`, `f494766` | fork |
 | `improve-codebase-architecture` | `mattpocock/skills` `skills/engineering/improve-codebase-architecture/`, and `skills.kitlangton.com` `skills/api-design/SKILL.md` and `skills/simplify/SKILL.md` | `4ae2317`, `f494766`, `61c4d63` | fork |
 | `architect` | `cursor/plugins` `pstack/skills/architect/SKILL.md`, `mattpocock/skills` `skills/engineering/codebase-design/DESIGN-IT-TWICE.md`, and `skills.kitlangton.com` `skills/api-design/SKILL.md` | `4d5593e`, `4ae2317`, `f494766` | fork |
+| `eval` | `cursor/plugins` `pstack/skills/poteto-mode/playbooks/eval.md` | `b5e70a6` | fork |
+| `no-prose` | `cursor/plugins` `pstack/skills/no-prose/SKILL.md` | `b5e70a6` | fork |
 | `arena` | `cursor/plugins` `pstack/skills/arena/SKILL.md` | `4d5593e` | fork |
 | `how` | `cursor/plugins` `pstack/skills/how/SKILL.md` | `4d5593e` | fork |
 | `benchmark-checklist` | `cursor/plugins` `pstack/skills/benchmark-checklist/SKILL.md` | `4d5593e` | fork |
@@ -59,7 +61,7 @@ Each skill in `skills/mippmap/` (including `stacks/`), and each skill marked (gl
 | `typescript-best-practices` | `cursor/plugins` `pstack/skills/typescript-best-practices/` | `4d5593e` | fork |
 | `rust-best-practices` | `morganlinton/BeautifulRust` `skills/rust-best-practices/` | `0e3c222` | fork |
 
-`models.md` has no upstream.
+`models.md`, `worktrees.md` and `scripts/worktree.sh` have no upstream.
 
 ## Reviewing upstream
 

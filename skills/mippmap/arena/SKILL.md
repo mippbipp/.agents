@@ -15,11 +15,11 @@ Every candidate gets the same task, so the task is the contract. A caller may gi
 1. State the artifact each candidate is producing.
 2. Derive the rubric, 3-6 concrete gradeable criteria for what success looks like on *this* task. It is the picker's tool in Phase D. Candidates only see the task.
 3. Pick the runners from the `arena runners` line in `~/.agents/skills/mippmap/models.md`, or the line the calling skill names. Pass each entry as the subagent `model`, variant included. An `auto` or `inherit-parent` entry is the parent model, so omit `model`. If the subagent tool rejects a model, use the nearest valid model of the same family from its error or drop the seat, keep at least two runners, and say so. The families are `kiro/claude-*` and `kiro/gpt-*`. Spawn more runners for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive.
-4. Give each candidate its own output location (a git worktree from Code Mode `tools.opencode.worktree_create` for code, otherwise `/tmp/opencode/arena-<slug>/candidate-<n>/`), per the **principle-separate-before-serializing-shared-state** skill.
+4. Give each candidate its own output location, per `~/.agents/skills/mippmap/worktrees.md`: a worktree for code, otherwise `/tmp/opencode/arena-<slug>/candidate-<n>/`.
 
 ## Phase B: Fan out
 
-Spawn all N subagents in one message with the `subagent` tool and agent `general`, each with the task, the path to the shared grounding, its own output path, and instructions to produce the artifact and a short rationale naming the alternatives it considered and what it rejected. Subagents run in the background and you are notified as each finishes. Don't poll them.
+Spawn all N subagents in one message with the `subagent` tool and agent `general`, each code candidate into its own worktree, per `~/.agents/skills/mippmap/worktrees.md`. Each prompt is the task, the path to the shared grounding, its own output path, and instructions to produce the artifact and a short rationale naming the alternatives it considered and what it rejected. Subagents run in the background and you are notified as each finishes. Don't poll them.
 
 If a candidate produces no output, proceed with N-1 and note the dropout.
 
@@ -41,7 +41,7 @@ If the candidates converge on one shape, that is strong agreement. Note it and s
 
 ## Phase F: Verify
 
-Verify the synthesized artifact like any other output, per the **principle-prove-it-works** skill. If verification finds a problem the arena missed, either Phase A was wrong (re-frame and re-run) or a candidate caught it and you missed the graft (go back to Phase E). Don't paper over it.
+Verify the synthesized artifact like any other output, per the **principle-prove-it-works** skill. If verification finds a problem the arena missed, either Phase A was wrong (re-frame and re-run) or a candidate caught it and you missed the graft (go back to Phase E). Don't paper over it. Once it passes, discard and remove the candidates' worktrees.
 
 ## Outputs
 
