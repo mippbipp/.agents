@@ -39,6 +39,7 @@ Each skill in `skills/mippmap/` (including `stacks/`), and each skill marked (gl
 | `improve-codebase-architecture` | `mattpocock/skills` `skills/engineering/improve-codebase-architecture/`, and `skills.kitlangton.com` `skills/api-design/SKILL.md` and `skills/simplify/SKILL.md` | `4ae2317`, `f494766`, `61c4d63` | fork |
 | `architect` | `cursor/plugins` `pstack/skills/architect/SKILL.md`, `mattpocock/skills` `skills/engineering/codebase-design/DESIGN-IT-TWICE.md`, and `skills.kitlangton.com` `skills/api-design/SKILL.md` | `4d5593e`, `4ae2317`, `f494766` | fork |
 | `eval` | `cursor/plugins` `pstack/skills/poteto-mode/playbooks/eval.md` | `b5e70a6` | fork |
+| `forensics` | `cursor/plugins` `pstack/skills/poteto-mode/playbooks/runtime-forensics.md` and `trace-forensics.md` | `e8c120c` | fork |
 | `no-prose` | `cursor/plugins` `pstack/skills/no-prose/SKILL.md` | `b5e70a6` | fork |
 | `arena` | `cursor/plugins` `pstack/skills/arena/SKILL.md` | `4d5593e` | fork |
 | `how` | `cursor/plugins` `pstack/skills/how/SKILL.md` | `4d5593e` | fork |

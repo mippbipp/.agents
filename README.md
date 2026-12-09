@@ -10,7 +10,7 @@ My `~/.agents` directory. [`mippbipp/conf.nix`](https://github.com/mippbipp/conf
 
 mippmap joins [Matt Pocock's skills](https://github.com/mattpocock/skills), [poteto's pstack](https://github.com/cursor/plugins/tree/main/pstack), and [Kit's skills](https://skills.kitlangton.com) into one pack.
 
-- Each folder in `skills/mippmap/` is one skill, written for OpenCode. `skills/mippmap/stacks/` holds the `<stack>-best-practices` skills and their reviewers, one per language, after `code-best-practices`. A skill holds every instruction its run needs, including the full brief for each subagent it spawns. The caller only passes the scope.
+- Each folder in `skills/mippmap/` is one skill, written for OpenCode. `skills/mippmap/stacks/` holds the `<stack>-best-practices` skills and their reviewers, one per language, after `code-best-practices`. A stack's optional `forensics.md` lists its capture commands, and only the `forensics` skill reads it. A skill holds every instruction its run needs, including the full brief for each subagent it spawns. The caller only passes the scope.
 - `skills/mippmap/models.md` sets the model for each subagent role. A skill names its role's line, such as `arena runners`, and reads it from this file.
 - `skills/mippmap/worktrees.md` says how a skill gives each subagent that can write its own git worktree with `skills/mippmap/scripts/worktree.sh`, moves the subagent's session into it, and collects its patch. Its last section cleans up worktrees a crashed run left behind, with `worktree.sh list`.
 
@@ -29,7 +29,7 @@ Once in a while:
 
 ### Checks
 
-`bun scripts/check.ts` checks the rules above: every skill's frontmatter, every relative link and anchor, every skill and `models.md` role a mippmap skill names, one `UPSTREAM.md` row per mippmap skill, a `worktrees.md` pointer in every mippmap skill that spawns a subagent that can write, and the unslop rules a script can check. Add `--sizes` for bytes per skill, or `--dupes` for sentences repeated across files. The pre-commit hook in `.githooks/` runs it after `git config core.hooksPath .githooks`. `bun test scripts/` proves each check fails on a real violation, and tests `worktree.sh` on a throwaway repository.
+`bun scripts/check.ts` checks the rules above: every skill's frontmatter, every relative link and anchor, every skill and `models.md` role a mippmap skill names, one `UPSTREAM.md` row per mippmap skill, a `worktrees.md` pointer in every mippmap skill that spawns a subagent that can write, and the unslop rules a script can check. Add `--sizes` for bytes per skill, or `--dupes` for sentences repeated across files. The pre-commit hook in `.githooks/` runs it after `git config core.hooksPath .githooks`. `bun test scripts/` proves each check fails on a real violation, tests `worktree.sh` on a throwaway repository, and tests the `forensics` scripts on real Node profiles and heap snapshots.
 
 ## Private skills
 
