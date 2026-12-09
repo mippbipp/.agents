@@ -25,4 +25,16 @@ For a fan-out, spawn every subagent in one message, then move each one and send 
 
 - `worktree.sh patch <path>` prints everything the subagent changed since `create`, new files included. It leaves out carried files and gitignored files such as caches. Read the patch, then apply the hunks the skill accepts with `git -C <checkout> apply`.
 - For a subagent that committed on a branch, merge or cherry-pick the branch instead.
-- `worktree.sh remove <path>` deletes the worktree, and refuses while its patch is not empty. Add `--force` once you have applied, merged or discarded the work. Remove every worktree the run made before you reply. Name any worktree you keep, and say why.
+- `worktree.sh remove <path>` deletes the worktree, and refuses while it has changes. Add `--force` once you have applied, merged or discarded the work. Remove every worktree the run made before you reply. Name any worktree you keep, and say why.
+
+## Clean up leftovers
+
+A run that crashed or was stopped can leave worktrees behind. When the user asks to clean them up, or `git worktree list` shows ones no current run made:
+
+1. Run `worktree.sh list` in each checkout. It prints each worktree under `<main checkout>.worktrees/` with its age in days, its count of changed files, its branch, and whether the main checkout's `HEAD` holds the branch.
+2. Run `opencode api get /api/session/active` for the sessions running now. For each worktree, run `opencode api get "/api/session?directory=<path>"` for the sessions that worked in it, subagents included. A worktree whose session is active is in use, so leave it.
+3. Remove each worktree that is not in use and has 0 changed files, and whose branch is merged or which is detached. A worktree made from a branch keeps that branch, so its commits stay reachable.
+4. For a worktree with changed files or an unmerged branch, show the user its `git -C <path> status --short`, its `git -C <path> log --oneline <main HEAD>..`, and the session that made it. Remove it only when the user says so, since uncommitted work can't be recovered.
+5. Run `git worktree prune` for each row `list` marks missing.
+
+Reply with each worktree removed, and each one kept with its reason.

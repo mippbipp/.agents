@@ -62,6 +62,7 @@ When several triggers match, load each skill. Say which skills you loaded and th
 
 - Stopping, pausing or resuming → `pause`.
 - Work moving to another harness, directory or person → `handoff`.
+- Worktrees a stopped run left behind → the cleanup section of `~/.agents/skills/mippmap/worktrees.md`.
 - A project with no `docs/agents/` → `setup-skills`, once.
 
 ## Subagents

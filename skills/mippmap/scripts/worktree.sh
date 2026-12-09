@@ -5,6 +5,7 @@
 #   worktree.sh create <name> [--repo <dir>] [--base <ref>] [--branch <branch>] [--carry]
 #   worktree.sh patch <path>
 #   worktree.sh remove <path> [--force]
+#   worktree.sh list [--repo <dir>]
 set -euo pipefail
 
 die() {
@@ -89,9 +90,42 @@ create() {
 patch() {
 	local path=$1
 	[ -f "$(base_file "$path")" ] || die "$path was not made by worktree.sh create"
-	local tree index
+	local tree
 	tree=$(snapshot "$path")
 	git -C "$path" diff --binary "$(cat "$(base_file "$path")")" "$tree"
+}
+
+# Prints the number of changed files: since create for a worktree it made, otherwise uncommitted and untracked files.
+changes() {
+	if [ -f "$(base_file "$1")" ]; then
+		patch "$1" | grep -c '^diff --git' || true
+	else
+		git -C "$1" status --porcelain | grep -c . || true
+	fi
+}
+
+# Prints one tab-separated row per worktree under <main>.worktrees/, oldest first: the path, its age in days, the
+# number of changed files, the branch or "detached", and whether that branch's tip is in the main checkout's HEAD.
+list() {
+	local repo=.
+	[ "${1:-}" = --repo ] && repo=$2
+	local main path age branch merged
+	main=$(main_of "$repo")
+	printf 'path\tdays\tchanged\tbranch\tmerged\n'
+	git -C "$main" worktree list --porcelain | sed -n 's/^worktree //p' | while IFS= read -r path; do
+		[[ $path == "$main.worktrees/"* ]] || continue
+		if [ ! -d "$path" ]; then
+			printf '%s\t-\t-\t-\tmissing, run git worktree prune\n' "$path"
+			continue
+		fi
+		age=$((($(date +%s) - $(stat -c %Y "$(git -C "$path" rev-parse --absolute-git-dir)"/HEAD)) / 86400))
+		branch=$(git -C "$path" branch --show-current)
+		merged=-
+		if [ -n "$branch" ]; then
+			git -C "$main" merge-base --is-ancestor "$branch" HEAD && merged=yes || merged=no
+		fi
+		printf '%s\t%s\t%s\t%s\t%s\n' "$path" "$age" "$(changes "$path")" "${branch:-detached}" "$merged"
+	done
 }
 
 remove() {
@@ -100,19 +134,20 @@ remove() {
 	local main
 	main=$(main_of "$path")
 	[[ $path == "$main.worktrees/"* ]] || die "$path is not under $main.worktrees/, so it is not removed"
-	if [ "$force" != --force ] && [ -n "$(patch "$path")" ]; then
-		die "$path has changes. Collect them with \`worktree.sh patch $path\`, then rerun with --force"
+	if [ "$force" != --force ] && [ "$(changes "$path")" != 0 ]; then
+		die "$path has changes. Collect them with \`worktree.sh patch $path\` or \`git -C $path diff\`, then rerun with --force"
 	fi
 	git -C "$main" worktree remove --force "$path"
 	rmdir "$main.worktrees" 2> /dev/null || true
 }
 
-[ $# -ge 2 ] || die "usage: worktree.sh create <name> [options] | patch <path> | remove <path> [--force]"
+[ $# -ge 1 ] || die "usage: worktree.sh create <name> [options] | patch <path> | remove <path> [--force] | list [--repo <dir>]"
 command=$1
 shift
 case $command in
 create) create "$@" ;;
 patch) patch "$@" ;;
 remove) remove "$@" ;;
+list) list "$@" ;;
 *) die "unknown command $command" ;;
 esac

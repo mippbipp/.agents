@@ -98,3 +98,33 @@ test("create --branch makes a branch the worktree has checked out", () => {
   const path = sh(dir, "bash", SCRIPT, "create", "ticket", "--branch", "ticket-1").out.trim();
   expect(sh(path, "git", "branch", "--show-current").out.trim()).toBe("ticket-1");
 });
+
+test("remove refuses a worktree it did not make while it has uncommitted work", () => {
+  const dir = repo();
+  const path = `${dir}.worktrees/by-hand`;
+  expect(sh(dir, "git", "worktree", "add", "-q", "--detach", path).code).toBe(0);
+  writeFileSync(join(path, "pkg", "a.txt"), "changed by hand\n");
+  const refused = sh(dir, "bash", SCRIPT, "remove", path);
+  expect(refused.code).toBe(1);
+  expect(refused.err).toContain("has changes");
+  expect(readFileSync(join(path, "pkg", "a.txt"), "utf8")).toBe("changed by hand\n");
+});
+
+test("list shows each worktree's changes, branch and merge state, and flags a missing one", () => {
+  const dir = repo();
+  const clean = sh(dir, "bash", SCRIPT, "create", "clean", "--branch", "merged-branch").out.trim();
+  const dirty = sh(dir, "bash", SCRIPT, "create", "dirty", "--branch", "new-work").out.trim();
+  const commit = ["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", "commit", "-qam", "w"];
+  writeFileSync(join(dirty, "pkg", "a.txt"), "one\nwork\n");
+  expect(sh(dirty, ...commit).code).toBe(0);
+  writeFileSync(join(dirty, "pkg", "b.txt"), "more\n");
+  const gone = sh(dir, "bash", SCRIPT, "create", "gone").out.trim();
+  rmSync(gone, { force: true, recursive: true });
+
+  const rows = sh(dir, "bash", SCRIPT, "list").out.trim().split("\n").map((line) => line.split("\t"));
+  expect(rows[0]).toEqual(["path", "days", "changed", "branch", "merged"]);
+  expect(rows.find((row) => row[0] === clean)).toEqual([clean, "0", "0", "merged-branch", "yes"]);
+  expect(rows.find((row) => row[0] === dirty)).toEqual([dirty, "0", "2", "new-work", "no"]);
+  expect(rows.find((row) => row[0] === gone)?.[4]).toBe("missing, run git worktree prune");
+  expect(rows.some((row) => row[0] === dir)).toBe(false);
+});
