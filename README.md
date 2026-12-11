@@ -3,6 +3,7 @@
 My `~/.agents` directory. [`mippbipp/conf.nix`](https://github.com/mippbipp/conf.nix) pulls this repo in as a submodule at `modules/llm/.agents` and links it to `~/.agents`.
 
 - `skills/`: global skills. OpenCode and other agents find `~/.agents/skills` on their own, in every directory.
+- `global.md`: instructions for every agent session. OpenCode loads it through the `instructions` setting in `conf.nix`'s `modules/llm/opencode/app.nix`. It is not named `AGENTS.md` because OpenCode would then also load it as folder instructions whenever an agent reads files in this repo.
 - `skills/mippmap/`: my own skill pack, inspired by Matt Pocock's skills and pstack. See [mippmap](#mippmap).
 - [`UPSTREAM.md`](UPSTREAM.md) records the upstream path and commit for every skill copied or forked from an upstream pack, and what a fork changed. It covers the mippmap skills and the global skills `clean-copy`, `decisions`, `grilling`, `grill-me`, `handoff`, `ketchup`, `prototype`, `research`, `retro`, `unslop`, `wizard` and `writing-for-agents`. Upstream repos aren't kept locally. A review compares the recorded commit with upstream head.
 
