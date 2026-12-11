@@ -105,12 +105,15 @@ for (const path of markdown) {
   }
 }
 
-// 3. Every skill a mippmap file names exists.
-const SKILL_REFERENCE = /\*\*([a-z][a-z0-9-]*)\*\*(?: principle)? skill|`([a-z][a-z0-9-]*)` skill\b|→ `([a-z][a-z0-9-]*)`/g;
-for (const path of mippmapMarkdown) {
+// 3. Every skill a skill file names exists. "A **model-invoked** skill" describes a kind of skill, so an article skips the
+// match. The arrow form is mipp-mode's trigger list, so it is checked in mippmap only.
+const SKILL_REFERENCE = /(?<!\b[Aa]n? )(?:\*\*([a-z][a-z0-9-]*)\*\*(?: principle)? skill|`([a-z][a-z0-9-]*)` skill\b)/g;
+const TRIGGER_REFERENCE = /→ `([a-z][a-z0-9-]*)`/g;
+for (const path of markdown) {
   for (const [line, text] of prose(readFileSync(path, "utf8"))) {
-    for (const match of text.matchAll(SKILL_REFERENCE)) {
-      const id = match[1] ?? match[2] ?? match[3];
+    const references = [...text.matchAll(SKILL_REFERENCE)].map((match) => match[1] ?? match[2]);
+    if (inMippmap(path)) references.push(...[...text.matchAll(TRIGGER_REFERENCE)].map((match) => match[1]));
+    for (const id of references) {
       if (!skillIds.has(id)) fail(path, line, `names the ${id} skill, which skills/ does not have`);
     }
   }

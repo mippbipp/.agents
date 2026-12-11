@@ -42,6 +42,7 @@ const violations: Array<[string, string, string | RegExp, string, string]> = [
   ["a link to a missing file", "skills/mippmap/no-comments/SKILL.md", "[`rule.md`](rule.md)", "[`rule.md`](rules.md)", "links to rules.md, which does not exist"],
   ["a link to a missing anchor", "skills/mippmap/wayfinder/SKILL.md", "](#ticket-types)", "](#ticket-kinds)", "has no heading with that anchor"],
   ["a skill name with a typo", "skills/mippmap/mipp-mode/SKILL.md", "→ `triage`", "→ `triage-issues`", "names the triage-issues skill"],
+  ["a global skill naming a skill with a typo", "skills/writing-for-agents/SKILL.md", "Load the **technical-writing** skill", "Load the **technical-writting** skill", "writing-for-agents/SKILL.md:10 names the technical-writting skill"],
   ["a models.md role that does not exist", "skills/mippmap/no-comments/SKILL.md", "`judgment and prose` model", "`judgement and prose` model", 'role "judgement and prose"'],
   ["a models.md model OpenCode does not list", "skills/mippmap/models.md", "implementer: kiro/claude-sonnet-5.5", "implementer: kiro/claude-sonnet-9", "kiro/claude-sonnet-9"],
   ["an UPSTREAM.md row for a deleted skill", "UPSTREAM.md", "| `why` |", "| `why-ever` |", "has a row for why-ever"],

@@ -29,7 +29,7 @@ Once in a while:
 
 ### Checks
 
-`bun scripts/check.ts` checks the rules above: every skill's frontmatter, every relative link and anchor, every skill and `models.md` role a mippmap skill names, one `UPSTREAM.md` row per mippmap skill, a `worktrees.md` pointer in every mippmap skill that spawns a subagent that can write, and the unslop rules a script can check. Add `--sizes` for bytes per skill, or `--dupes` for sentences repeated across files. The pre-commit hook in `.githooks/` runs it after `git config core.hooksPath .githooks`. `bun test scripts/` proves each check fails on a real violation, tests `worktree.sh` on a throwaway repository, and tests the `forensics` scripts on real Node profiles and heap snapshots.
+`bun scripts/check.ts` checks the rules above: every skill's frontmatter, every relative link and anchor, every skill a skill names, every `models.md` role a mippmap skill names, one `UPSTREAM.md` row per mippmap skill, a `worktrees.md` pointer in every mippmap skill that spawns a subagent that can write, and the unslop rules a script can check. Add `--sizes` for bytes per skill, or `--dupes` for sentences repeated across files. The pre-commit hook in `.githooks/` runs it after `git config core.hooksPath .githooks`. `bun test scripts/` proves each check fails on a real violation, tests `worktree.sh` on a throwaway repository, and tests the `forensics` scripts on real Node profiles and heap snapshots.
 
 ## Private skills
 
