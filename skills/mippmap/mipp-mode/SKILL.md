@@ -41,6 +41,8 @@ When several triggers match, load each skill. Say which skills you loaded and th
 - Reviewing a branch or PR → `code-review` against its base. Rust files outside a branch review → `rust-review`.
 - A change that is hard to reverse: a destructive migration, a published API, deleted data, or shared code many callers use → `blast-radius`.
 - Shipping → `open-pr`. New commits or a body rewrite for an open PR → `open-pr` from step 5. Checks or review comments on an open PR → `open-pr` from step 7.
+- A change to ship as a ready PR with no check-ins → `full-stop`. The same, with the user granting the merge in this session, such as by saying "full send" → `full-send`.
+- An old PR or branch whose base has moved on, or a request to rebase or revive one → `modernize`.
 - A session that went wrong → `retro`. When a mistake repeats, add a check, such as a test, a lint rule or a hook, before you add another instruction.
 - A skill or `AGENTS.md` edit to keep → `eval`. An audit of the agent prose in a repository or the skill pack → `no-prose`.
 
@@ -72,7 +74,7 @@ Spawn every `general` subagent into its own worktree or output directory, per `~
 
 ## The flow
 
-The main flow runs from an idea to a shipped change with its proof: shape the idea, prototype what talk can't settle, turn it into specs and tickets, build, review, ship, and learn from the run. Each phase ends on the done condition of its skill. When one ends, name the next phase and its skill, and ask before starting it. A skill that runs the next phase as one of its own steps, such as `implement-spec`'s queue or `build`'s keep-going review, runs it without asking.
+The main flow runs from an idea to a shipped change with its proof: shape the idea, prototype what talk can't settle, turn it into specs and tickets, build, review, ship, and learn from the run. Each phase ends on the done condition of its skill. When one ends, name the next phase and its skill, and ask before starting it. A skill that runs the next phase as one of its own steps, such as `implement-spec`'s queue, `build`'s keep-going review or `full-stop`, runs it without asking.
 
 ## Phase boundaries
 

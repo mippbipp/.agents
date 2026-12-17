@@ -12,9 +12,11 @@ Catch the user up on what changed since the last message they wrote, and help th
 
 Keep this turn read-only: change no code, start no app or job, and post nothing. Collect your own work since that message, the subagent and background reports, and messages from anyone else in the chat. Check the current state of each PR, CI run, agent and automation the chat touched. For each PR, list its commits with `git log --oneline $(git merge-base <base> <head>)..<head>` and check that each one belongs to it. A stray commit, such as unreviewed work riding along or a commit the base already shipped, blocks the merge, so make it that PR's action item. Check each number you will show against its source, and say so when you correct one.
 
+Check each PR and branch the chat touched for stale work. It is stale when it merged or closed, or when `git log --oneline <merge-base>..<remote>/<base> -- <its files>`, after a fetch, lists commits on its base that touch its files. For a merged or closed one, the action item is the cleanup in step 5 of the **modernize** skill: the branch, worktrees and processes the work left behind. For an open one, run modernize's steps 1 to 3 without the bug reproduction, and make its pick of MODERNIZE, REWORK or CLOSE the action item. When the user approves, run modernize from step 4 for MODERNIZE, or from step 5 for CLOSE and cleanup.
+
 An action item is a call or step only the user can take: a product choice, an approval, an irreversible action, or access you lack. Include every one still waiting, even one raised before their last message. Work you can still do yourself is not an action item. A step the work doesn't need is not one either, unless it is irreversible and waiting on the user. For each item, collect its link, what it changes for users, the evidence behind your pick, its risk, and your pick. Write "unknown" for a fact the call needs that you don't have.
 
-Done when you know the state of everything the chat touched and every call waiting on the user.
+Done when you know the state of everything the chat touched, whether each PR and branch is stale, and every call waiting on the user.
 
 ## Voice
 

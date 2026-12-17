@@ -7,7 +7,7 @@ Each skill in `skills/mippmap/` (including `stacks/`), and each skill marked (gl
 | Skill | Upstream | Commit | Kind |
 | --- | --- | --- | --- |
 | `mipp-mode` | `mattpocock/skills` `skills/engineering/ask-matt/`, and `cursor/plugins` `pstack/skills/poteto-mode/SKILL.md` | `4ae2317`, `4d5593e` | fork |
-| `build` | `cursor/plugins` `pstack/skills/poteto-mode/playbooks/feature.md`, `bug-fix.md`, `refactoring.md`, `perf-issue.md`, `hillclimb.md` and `autonomous-run.md` | `4d5593e` | fork |
+| `build` | `cursor/plugins` `pstack/skills/poteto-mode/playbooks/feature.md`, `bug-fix.md`, `refactoring.md`, `perf-issue.md`, `hillclimb.md` and `autonomous-run.md`, and `t3dotgg/tstack` `skills/sol-loop/SKILL.md` | `4d5593e`, `b4260d8` | fork |
 | `no-comments` | `cursor/plugins` `pstack/skills/no-comments/SKILL.md` and `pstack/agents/comment-sicko.md` | `4d5593e` | fork |
 | `code-review` | `mattpocock/skills` `skills/engineering/code-review/SKILL.md`, and `cursor/plugins` `pstack/skills/interrogate/SKILL.md` | `4ae2317`, `4d5593e` | fork |
 | `domain-modeling` | `mattpocock/skills` `skills/engineering/domain-modeling/` | `4ae2317` | fork |
@@ -21,10 +21,13 @@ Each skill in `skills/mippmap/` (including `stacks/`), and each skill marked (gl
 | `wizard` (global) | `mattpocock/skills` `skills/engineering/wizard/` | `4ae2317` | copy |
 | `clean-copy` (global) | `petekp/claude-code-setup` `skills/clean-copy/SKILL.md`, which adapts `https://paste.rachel.systems/ukogokijaz.md` | `12491a2` | fork |
 | `unslop` (global) | `cursor/plugins` `pstack/skills/unslop/SKILL.md` | `1ba91fc` | fork |
-| `ketchup` (global) | `cursor/plugins` `pstack/skills/ketchup/SKILL.md`, and `skills.kitlangton.com` `skills/catch-up/SKILL.md` and `skills/pr-brief/SKILL.md` | `ecaecf2`, `00c3199`, `866eb70` | fork |
+| `ketchup` (global) | `cursor/plugins` `pstack/skills/ketchup/SKILL.md`, `skills.kitlangton.com` `skills/catch-up/SKILL.md` and `skills/pr-brief/SKILL.md`, and `t3dotgg/tstack` `skills/catch-up/SKILL.md` | `ecaecf2`, `00c3199`, `866eb70`, `b4260d8` | fork |
 | `decisions` (global) | `skills.kitlangton.com` `skills/decisions/SKILL.md` | `9779ad8` | fork |
-| `open-pr` | `cursor/plugins` `pstack/skills/poteto-mode/playbooks/opening-a-pr.md`, plus `pstack/src/opencode.md`'s PR bodies section, and `skills.kitlangton.com` `skills/pr-brief/SKILL.md` | `4d5593e`, `866eb70` | fork |
+| `open-pr` | `cursor/plugins` `pstack/skills/poteto-mode/playbooks/opening-a-pr.md`, plus `pstack/src/opencode.md`'s PR bodies section, `skills.kitlangton.com` `skills/pr-brief/SKILL.md`, and `t3dotgg/tstack` `skills/file-pr/SKILL.md`, `skills/babysit-pr/` and `skills/leaving-pr-comments/SKILL.md` | `4d5593e`, `866eb70`, `b4260d8` | fork |
 | `pause` | `cursor/plugins` `pstack/skills/poteto-mode/playbooks/pause-safely.md` and `session-pickup.md` | `4d5593e` | fork |
+| `modernize` | `t3dotgg/tstack` `skills/modernize/SKILL.md` and `skills/catch-up/SKILL.md` | `b4260d8` | fork |
+| `full-stop` | `t3dotgg/tstack` `skills/full-stop/SKILL.md` and `skills/full-send/SKILL.md` | `b4260d8` | fork |
+| `full-send` | `t3dotgg/tstack` `skills/full-send/SKILL.md` | `b4260d8` | fork |
 | `show-me-your-work` | `cursor/plugins` `pstack/skills/show-me-your-work/` | `4d5593e` | fork |
 | `setup-skills` | `mattpocock/skills` `skills/engineering/setup-matt-pocock-skills/` | `4ae2317` | fork |
 | `create-verification-skill` | `cursor/plugins` `pstack/skills/create-verification-skill/` | `4d5593e` | fork |
@@ -62,7 +65,7 @@ Each skill in `skills/mippmap/` (including `stacks/`), and each skill marked (gl
 | `typescript-best-practices` | `cursor/plugins` `pstack/skills/typescript-best-practices/` | `4d5593e` | fork |
 | `rust-best-practices` | `morganlinton/BeautifulRust` `skills/rust-best-practices/` | `0e3c222` | fork |
 
-`models.md`, `worktrees.md` and `scripts/worktree.sh` have no upstream.
+`models.md`, `worktrees.md` and `scripts/worktree.sh` have no upstream. `github.md` adapts `t3dotgg/tstack` `skills/leaving-pr-comments/SKILL.md` and the merge gate in `skills/full-send/SKILL.md` at `b4260d8`. `open-pr/scripts/pr-wait` is a copy of `t3dotgg/tstack` `skills/babysit-pr/scripts/pr-wait` at `b4260d8`, unchanged, so a sync replaces the file.
 
 ## Reviewing upstream
 

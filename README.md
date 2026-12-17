@@ -9,13 +9,14 @@ My `~/.agents` directory. [`mippbipp/conf.nix`](https://github.com/mippbipp/conf
 
 ## mippmap
 
-mippmap joins [Matt Pocock's skills](https://github.com/mattpocock/skills), [poteto's pstack](https://github.com/cursor/plugins/tree/main/pstack), and [Kit's skills](https://skills.kitlangton.com) into one pack.
+mippmap joins [Matt Pocock's skills](https://github.com/mattpocock/skills), [poteto's pstack](https://github.com/cursor/plugins/tree/main/pstack), [Kit's skills](https://skills.kitlangton.com) and [Theo's tstack](https://github.com/t3dotgg/tstack) into one pack.
 
 - Each folder in `skills/mippmap/` is one skill, written for OpenCode. `skills/mippmap/stacks/` holds the `<stack>-best-practices` skills and their reviewers, one per language, after `code-best-practices`. A stack's optional `forensics.md` lists its capture commands, and only the `forensics` skill reads it. A skill holds every instruction its run needs, including the full brief for each subagent it spawns. The caller only passes the scope.
 - `skills/mippmap/models.md` sets the model for each subagent role. A skill names its role's line, such as `arena runners`, and reads it from this file.
 - `skills/mippmap/worktrees.md` says how a skill gives each subagent that can write its own git worktree with `skills/mippmap/scripts/worktree.sh`, moves the subagent's session into it, and collects its patch. Its last section cleans up worktrees a crashed run left behind, with `worktree.sh list`.
+- `skills/mippmap/github.md` holds the rules for posting on GitHub under the user's name and the merge gate, for `open-pr`, `modernize`, `full-stop`, `full-send` and `implement-spec`'s queue.
 
-Every mippmap skill sets `disable-model-invocation: true`, so the model never sees it in its skill list. Load one yourself with `@<skill-id>`. Type `@mipp-mode` at the start of a session. The agent then loads the right skill for each situation as it comes up, and you can ask it which skill fits.
+Every mippmap skill sets `disable-model-invocation: true`, so the model never sees it in its skill list. Load one yourself with `@<skill-id>`. Type `@mipp-mode` at the start of a session. The agent then loads the right skill for each situation as it comes up, and you can ask it which skill fits. [`skills/mippmap/guide.md`](skills/mippmap/guide.md) draws the flow from an idea to a merged change, with each skill's trigger, exit and the calls it leaves to you.
 
 Run `@setup-skills` once in a new project before the first engineering flow.
 

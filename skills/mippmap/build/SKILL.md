@@ -16,7 +16,7 @@ Build one change and prove it. The input is a goal (a ticket, spec, bug report o
    - **Perf.** Measure a baseline on a case that reproduces the slowness, per the **benchmark-checklist** skill, with strobe when the repository has a `strobe.json`. Sketch the expected cost on network, storage, memory and compute per code-best-practices, then profile and name the limiter before you plan a fix, per the **forensics** skill. Try fixes in this order, cheapest first, and stop at the first that meets the target: don't do the work, don't do it again, do less of it, do it later, do it when nobody is waiting, do it concurrently, do it cheaper.
 3. **Shape.** Name the data shape first, per the **code-best-practices** skill: its limits, its error kinds, and the fault model of each dependency it touches. For a refactor, also name the target shape: the module layout, types and call graph you would build today, per the **principle-redesign-from-first-principles** skill. When the change crosses a function boundary, run the **architect** skill. Delete what the change makes dead before adding, per the **principle-subtract-before-you-add** skill.
 4. **Implement in units**, per the **principle-sequence-verifiable-units** skill. Each unit ends with its check green before the next starts.
-   - A bug's failing repro commits before its fix.
+   - A bug's failing repro commits before its fix when it earns a place as a permanent test: it guards a regression a realistic change would cause, and no existing check catches it. A repro that doesn't earn a place stays out of every commit.
    - A refactor commits the subtraction, then the reshape. The reshape deletes branches or invalid states rather than adding indirection. Move every caller of a changed API and delete the old one in the same change, with no compatibility shim and no parallel old and new path. Check each rename against the files, since a rename misses uses in strings, prose and back-references.
    - Every line traces to evidence. Revert what a refuted hypothesis motivated. A guard that "might help" doesn't ship, per the **principle-fix-root-causes** skill.
 
@@ -26,7 +26,7 @@ Build one change and prove it. The input is a goal (a ticket, spec, bug report o
 
    Review each unit's patch, apply it, and rerun its check yourself before the next unit starts. Commit it when it passes, then remove the unit's worktree. When a unit fails review twice, write it yourself.
 5. **Prove it**, per the **principle-prove-it-works** skill. Run the done check on the real artifact. Drive behavior a user can see through the verify skill. A bug's original repro must now pass. A perf change needs a measured verdict against the baseline, vetted per the **benchmark-checklist** skill: with strobe, `strobe bench <file> --base <base> --head .` saying `faster` or `less`, or `--noworse 2%` saying `no worse` for a refactor or dependency bump. A refactor needs its pin green and less reader load somewhere, per the **principle-minimize-reader-load** skill, or it gets reverted. An inconclusive result or the wrong surface is not a pass.
-6. **Clean up.** Run the repository's fixers, type checker and tests. Run the **no-comments** skill on your diff.
+6. **Clean up.** Delete each repro step 4 didn't keep, once step 5 has passed it, and keep its failing and passing output as the proof. Run the repository's fixers, type checker and tests. Run the **no-comments** skill on your diff.
 7. **Hand off** to the **code-review** skill against the base branch.
 
 ## Keep going
@@ -45,7 +45,7 @@ When the done check holds, run the review round and log both reviews. Then finis
 
 ## Review round
 
-Run the **code-review** skill against the base, in this session, since its reviewers are subagents and a subagent can't start more. When its step 5 report is in, fix its verified Correctness findings, its Spec findings and its hard Standards findings once through steps 4 and 5, as plain units rather than keep-going passes. Then run code-review again. Report judgement calls, and findings about work the spec leaves out, as open for the user to choose. Report what is still open after that run instead of looping.
+Run the **code-review** skill against the base, in this session, since its reviewers are subagents and a subagent can't start more. When its step 5 report is in, fix its verified Correctness findings, its Spec findings and its hard Standards findings once through steps 4 and 5, as plain units rather than keep-going passes. Hold the fixes to the scope creep limit: record the insertions plus deletions that `git diff --shortstat <base>...HEAD` reports before the first fix and after each one, and when the fixes have grown that count by more than 25%, stop and ask the user before the next fix. Then run code-review again. Report judgement calls, and findings about work the spec leaves out, as open for the user to choose. Report what is still open after that run instead of looping.
 
 ## Reply
 
