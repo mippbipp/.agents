@@ -77,6 +77,43 @@ test("remove refuses a worktree with changes until --force, then deletes it and 
   expect(sh(dir, "git", "worktree", "list").out.trim().split("\n")).toHaveLength(1);
 });
 
+test("remove refuses while a process sits in the worktree, even with --force, and succeeds once it exits", async () => {
+  const dir = repo();
+  const path = sh(dir, "bash", SCRIPT, "create", "child").out.trim();
+  mkdirSync(join(path, "pkg", "deep"), { recursive: true });
+  const proc = Bun.spawn(["sleep", "30"], { cwd: join(path, "pkg", "deep") });
+  try {
+    const refused = sh(dir, "bash", SCRIPT, "remove", path, "--force");
+    expect(refused.code).toBe(1);
+    expect(refused.err).toContain(String(proc.pid));
+    expect(refused.err).toContain("sleep 30");
+    expect(existsSync(path)).toBe(true);
+  } finally {
+    proc.kill();
+    await proc.exited;
+  }
+  expect(sh(dir, "bash", SCRIPT, "remove", path, "--force").code).toBe(0);
+  expect(existsSync(path)).toBe(false);
+});
+
+test("remove refuses files in .scratch/ or backups/ even with --force, until --discard-scratch", () => {
+  const dir = repo();
+  for (const folder of [".scratch", "backups"]) {
+    const path = sh(dir, "bash", SCRIPT, "create", `keep-${folder.replace(".", "")}`).out.trim();
+    mkdirSync(join(path, folder, "run"), { recursive: true });
+    const file = join(path, folder, "run", "out.zip");
+    writeFileSync(file, "data\n");
+    const refused = sh(dir, "bash", SCRIPT, "remove", path, "--force");
+    expect(refused.code).toBe(1);
+    expect(refused.err).toContain(file);
+    expect(refused.err).toContain("cp -r");
+    expect(refused.err).toContain("--discard-scratch");
+    expect(existsSync(file)).toBe(true);
+    expect(sh(dir, "bash", SCRIPT, "remove", path, "--discard-scratch", "--force").code).toBe(0);
+    expect(existsSync(path)).toBe(false);
+  }
+});
+
 test("remove refuses the main checkout", () => {
   const dir = repo();
   const refused = sh(dir, "bash", SCRIPT, "remove", dir, "--force");

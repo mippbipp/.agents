@@ -25,7 +25,7 @@ For a fan-out, spawn every subagent in one message, then move each one and send 
 
 - `worktree.sh patch <path>` prints everything the subagent changed since `create`, new files included. It leaves out carried files and gitignored files such as caches. Read the patch, then apply the hunks the skill accepts with `git -C <checkout> apply`.
 - For a subagent that committed on a branch, merge or cherry-pick the branch instead.
-- `worktree.sh remove <path>` deletes the worktree, and refuses while it has changes. Add `--force` once you have applied, merged or discarded the work. Remove every worktree the run made before you reply. Name any worktree you keep, and say why.
+- `worktree.sh remove <path>` deletes the worktree, and refuses while it has changes. Add `--force` once you have applied, merged or discarded the work. It also refuses, even with `--force`, while a process has its working directory in the worktree (wait, stop it, or run from outside) and while `.scratch/` or `backups/` hold files (copy them to the main checkout, or add `--discard-scratch`). Remove every worktree the run made before you reply. Name any worktree you keep, and say why.
 
 ## Clean up leftovers
 

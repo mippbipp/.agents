@@ -4,7 +4,10 @@
 #
 #   worktree.sh create <name> [--repo <dir>] [--base <ref>] [--branch <branch>] [--carry]
 #   worktree.sh patch <path>
-#   worktree.sh remove <path> [--force]
+#   worktree.sh remove <path> [--force] [--discard-scratch]
+#
+# remove refuses, even with --force, while a process has its working directory in the worktree, and while
+# .scratch/ or backups/ in it holds files. Copy those files out, or add --discard-scratch to delete them.
 #   worktree.sh list [--repo <dir>]
 set -euo pipefail
 
@@ -128,20 +131,69 @@ list() {
 	done
 }
 
+# Prints "<pid> <command line>" for each process whose working directory is $1 or inside it, found through
+# /proc/*/cwd. Skips this script and the commands it runs; the caller's shell is listed.
+processes_in() {
+	local proc pid cwd walk
+	for proc in /proc/[0-9]*; do
+		pid=${proc#/proc/}
+		cwd=$(readlink "$proc/cwd" 2> /dev/null) || continue
+		[[ $cwd == "$1" || $cwd == "$1/"* ]] || continue
+		walk=$pid
+		while [ "$walk" -gt 1 ] && [ "$walk" != "$$" ]; do
+			walk=$(sed -n 's/^PPid:[[:space:]]*//p' "/proc/$walk/status" 2> /dev/null) || break
+			[ -n "$walk" ] || break
+		done
+		if [ "$walk" != "$$" ]; then
+			printf '%s %s\n' "$pid" "$(tr '\0' ' ' < "$proc/cmdline" 2> /dev/null)"
+		fi
+	done
+}
+
 remove() {
-	local path=$1 force=${2:-}
+	local path= force= discard=
+	while [ $# -gt 0 ]; do
+		case $1 in
+		--force) force=1 ;;
+		--discard-scratch) discard=1 ;;
+		-*) die "unknown option $1" ;;
+		*) [ -z "$path" ] || die "remove takes one path"; path=$1 ;;
+		esac
+		shift
+	done
+	[ -n "$path" ] || die "usage: worktree.sh remove <path> [--force] [--discard-scratch]"
 	path=$(realpath "$path")
 	local main
 	main=$(main_of "$path")
 	[[ $path == "$main.worktrees/"* ]] || die "$path is not under $main.worktrees/, so it is not removed"
-	if [ "$force" != --force ] && [ "$(changes "$path")" != 0 ]; then
+
+	local users
+	users=$(processes_in "$path")
+	[ -z "$users" ] || die "these processes are using $path, so it is not removed, even with --force. Wait for them or stop them, or run this command from outside the worktree:
+$users"
+
+	if [ -z "$discard" ]; then
+		local kept
+		kept=$(find "$path/.scratch" "$path/backups" -type f 2> /dev/null | head -n 11 || true)
+		if [ -n "$kept" ]; then
+			local shown
+			shown=$(echo "$kept" | head -n 10)
+			[ "$(echo "$kept" | wc -l)" -le 10 ] || shown="$shown
+..."
+			die "$path has files in .scratch/ or backups/, which are gitignored, so they were made in the worktree and would be deleted, even with --force:
+$shown
+Copy them to the main checkout, for example \`cp -r $path/.scratch $main/.scratch\` (or backups), or rerun with --discard-scratch to delete them"
+		fi
+	fi
+
+	if [ -z "$force" ] && [ "$(changes "$path")" != 0 ]; then
 		die "$path has changes. Collect them with \`worktree.sh patch $path\` or \`git -C $path diff\`, then rerun with --force"
 	fi
 	git -C "$main" worktree remove --force "$path"
 	rmdir "$main.worktrees" 2> /dev/null || true
 }
 
-[ $# -ge 1 ] || die "usage: worktree.sh create <name> [options] | patch <path> | remove <path> [--force] | list [--repo <dir>]"
+[ $# -ge 1 ] || die "usage: worktree.sh create <name> [options] | patch <path> | remove <path> [--force] [--discard-scratch] | list [--repo <dir>]"
 command=$1
 shift
 case $command in
