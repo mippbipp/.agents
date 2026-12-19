@@ -15,7 +15,7 @@ The worktree gets a reflinked copy of every `node_modules` directory, so tools r
 
 ## Spawn the subagent into it
 
-Call `mippmap_spawn` with the worktree path as `directory`, the agent and model the skill names, a short `description`, and the skill's prompt, which names the worktree path as the repository. The subagent starts in the worktree, and its completion arrives like any subagent's. Send follow-ups with the `subagent` tool and its `sessionID`. For a fan-out, call it once per subagent in one message.
+Call `mippmap_spawn` with the worktree path as `directory`, the agent and model the skill names, a short `description`, and the skill's prompt, which names the worktree path as the repository. The subagent starts in the worktree, and its completion arrives like any subagent's. Send follow-ups with the `subagent` tool and its `sessionID`. For a fan-out, call it once per subagent in one message. Call `mippmap_status` with the `sessionID` before you tell the user a subagent is still running, and when its report seems overdue. An idle subagent's last report comes back with it.
 
 When `mippmap_spawn` isn't in your tool list, use three steps instead:
 
