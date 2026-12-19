@@ -34,8 +34,8 @@ This session owns the judgment for every ticket: framing, shape, review and proo
 Use the queue for tickets that ship as separate PRs, such as a `ready-for-agent` backlog. The tickets have no integration branch: each one starts from the base and ends in its own PR.
 
 1. List the tickets and their blocking edges. The frontier is the tickets whose blockers have merged.
-2. Give each frontier ticket a branch and worktree from the base tip, the same way step 4.1 does. Tickets that touch disjoint files run at once.
-3. Run steps 1 to 6 of the **build** skill on the ticket, in keep-going mode when the user said to keep going. Its acceptance criteria are the done check.
+2. Start the whole frontier at once. Give each frontier ticket a branch and worktree from the base tip, the same way step 4.1 does. Spawn one `explore` subagent per ticket in one message, each reading the code and docs its ticket needs, so no ticket waits for another's reading. Then shape each ticket from its report. Hold a ticket only when it edits a file another running ticket edits, and name that file. The step is done when every frontier ticket is running or held with its file named. A long turn or a heavy context never holds a ticket.
+3. Run steps 1 to 6 of the **build** skill on each running ticket, in keep-going mode when the user said to keep going. Its acceptance criteria are the done check.
 4. Run build's review round on the ticket branch. Skip this step when build ran in keep-going mode, since its last step is this review.
 5. Run the **open-pr** skill. The PR body links the ticket it closes.
 6. A ticket that needs the user's call waits, with its question in the reply. The other tickets carry on.
