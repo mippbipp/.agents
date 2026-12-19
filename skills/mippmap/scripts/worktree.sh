@@ -5,10 +5,10 @@
 #   worktree.sh create <name> [--repo <dir>] [--base <ref>] [--branch <branch>] [--carry]
 #   worktree.sh patch <path>
 #   worktree.sh remove <path> [--force] [--discard-scratch]
+#   worktree.sh list [--repo <dir>]
 #
 # remove refuses, even with --force, while a process has its working directory in the worktree, and while
 # .scratch/ or backups/ in it holds files. Copy those files out, or add --discard-scratch to delete them.
-#   worktree.sh list [--repo <dir>]
 set -euo pipefail
 
 die() {
@@ -182,7 +182,7 @@ $users"
 ..."
 			die "$path has files in .scratch/ or backups/, which are gitignored, so they were made in the worktree and would be deleted, even with --force:
 $shown
-Copy them to the main checkout, for example \`cp -r $path/.scratch $main/.scratch\` (or backups), or rerun with --discard-scratch to delete them"
+Copy them to the main checkout, for example \`mkdir -p $main/.scratch && cp -r $path/.scratch/. $main/.scratch/\` (and the same for backups), or rerun with --discard-scratch to delete them"
 		fi
 	fi
 
