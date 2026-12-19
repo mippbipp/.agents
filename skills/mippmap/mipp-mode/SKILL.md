@@ -28,7 +28,7 @@ When several triggers match, load each skill. Say which skills you loaded and th
 - Code that's hard to trace, or a check on whether a change made code simpler → `principle-minimize-reader-load`.
 - A subsystem you don't already know → `how`, and `why` for its history.
 - A tool, API, library or model limit that blocks the goal, or a workaround you're about to accept for one → `why-not`.
-- Writing or changing code → `code-best-practices`, then each `<stack>-best-practices` skill whose language the code uses, from mippmap or the repository.
+- Writing or changing code → `code-best-practices`, then the `typescript-best-practices` skill for TypeScript or JavaScript, or the `rust-best-practices` skill for Rust.
 - A process that spins, leaks, hangs, crashes or glitches, or a profile, trace or heap snapshot of one → `forensics`, then `build` for the fix.
 - Debugging → `principle-fix-root-causes`. Two or more fixes that share one premise have failed the same check → `principle-attack-the-premise`. Before calling work done, or before sending someone a claim about how code behaves, such as an issue or a recommendation → `principle-prove-it-works`.
 - A number you measured → `benchmark-checklist`.

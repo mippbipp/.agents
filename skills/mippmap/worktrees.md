@@ -15,11 +15,15 @@ The worktree gets a reflinked copy of every `node_modules` directory, so tools r
 
 ## Spawn the subagent into it
 
-1. Spawn the subagent with the `subagent` tool, the agent and model the skill names, and the prompt `Reply "ready". Run no tools.`
-2. When its ready arrives, call `tools.opencode.session.move({ sessionID, directory })` in Code Mode with its session ID and the worktree path. A move fails while the subagent is still running. After the move, its shell and file tools start in the worktree.
-3. Send the skill's prompt by calling `subagent` again with that `sessionID`. The prompt names the worktree path as the repository.
+Call `mippmap_spawn` with the worktree path as `directory`, the agent and model the skill names, a short `description`, and the skill's prompt, which names the worktree path as the repository. The subagent starts in the worktree, and its completion arrives like any subagent's. Send follow-ups with the `subagent` tool and its `sessionID`. For a fan-out, call it once per subagent in one message.
 
-For a fan-out, spawn every subagent in one message, then move each one and send its prompt as its ready arrives. When a move fails after the ready, say so, and start that prompt with `Work only in <path>, and use absolute paths under it.`
+When `mippmap_spawn` isn't in your tool list, use three steps instead:
+
+1. Spawn the subagent with the `subagent` tool, the agent and model the skill names, and the prompt `Reply "ready". Run no tools.`
+2. When its ready arrives, call `tools.opencode.session.move({ sessionID, directory })` in Code Mode with its session ID and the worktree path. A move fails while the subagent is still running.
+3. Send the skill's prompt by calling `subagent` again with that `sessionID`.
+
+When a move fails after the ready, say so, and start that prompt with `Work only in <path>, and use absolute paths under it.`
 
 ## Collect the work
 
