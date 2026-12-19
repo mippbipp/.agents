@@ -39,10 +39,10 @@ Use the queue for tickets that ship as separate PRs, such as a `ready-for-agent`
 4. Run build's review round on the ticket branch. Skip this step when build ran in keep-going mode, since its last step is this review.
 5. Run the **open-pr** skill. The PR body links the ticket it closes.
 6. A ticket that needs the user's call waits, with its question in the reply. The other tickets carry on.
-7. Merge a PR only when the user said to in this session, and only when the merge gate in `~/.agents/skills/mippmap/github.md` holds at its head. After a merge, remove that ticket's worktree and branches. Then merge the new base into every open ticket branch, rerun its done check, and push the branches that have a PR.
+7. Merge a PR only when the user said to in this session, and only when the merge gate in `~/.agents/skills/mippmap/github.md` holds at its head. After a merge, remove that ticket's worktree and branches. Then merge the new base into every open ticket branch, rerun its done check, and push the branches that have a PR. Recompute the frontier, and start every ticket the merge freed, as step 2 does.
 
 Review and the PR are steps of each ticket here, so they run without asking.
 
 ## Reply
 
-The integration branch, each ticket with its done check and evidence, the code-review result, and what is still open. For a queue: each ticket with its PR link, its checks at the current head, its code-review result, and what waits on the user.
+The integration branch, each ticket with its done check and evidence, the code-review result, and what is still open. For a queue: the tickets running now, each held ticket with its overlap, each ticket with its PR link, its checks at the current head, its code-review result, and what waits on the user.

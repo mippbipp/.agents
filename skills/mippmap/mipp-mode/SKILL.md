@@ -63,6 +63,7 @@ When several triggers match, load each skill. Say which skills you loaded and th
 
 **Sessions**
 
+- A conversation checkpoint → reload every skill the summary names as running, before the next step.
 - Stopping, pausing or resuming → `pause`.
 - Work moving to another harness, directory or person → `handoff`.
 - Worktrees a stopped run left behind → the cleanup section of `~/.agents/skills/mippmap/worktrees.md`.
